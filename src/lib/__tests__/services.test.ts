@@ -17,7 +17,7 @@ describe("Loading services from Sanity", () => {
 
     const data = await getServicesPageData();
 
-    expect(fetchMock).toHaveBeenCalledWith(servicesPageQuery, {}, { next: { revalidate: 300, tags: ["sanity"] } });
+    expect(fetchMock).toHaveBeenCalledWith(servicesPageQuery, {}, { next: { revalidate: 86400, tags: ["sanity"] } });
     expect(data.services).toEqual([{ _id: "1", title: "Web Development", summary: "Sites", icon: "globe" }]);
     // Empty fields fall back to the defaults
     expect(data.page).toEqual({ ...DEFAULT_SERVICES_PAGE, title: "What I do", intro: "Intro text" });

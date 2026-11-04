@@ -8,9 +8,6 @@ export const metadata: Metadata = {
   description: "Behind-the-scenes notes from building this site, mostly the funny parts.",
 };
 
-// Pick up new notes from Sanity within a minute, without a redeploy
-export const revalidate = 60;
-
 /**
  * The /site-log page: every site log note as a grid of tilted sticky notes.
  * Revalidated every minute; shows the built-in default notes if Sanity has none.

@@ -3,8 +3,8 @@ import { sanityFetch } from "@/sanity/fetch";
 import { sitemapQuery } from "@/sanity/lib/queries";
 import { SITE_ORIGIN } from "@/lib/site";
 
-// Rebuild the sitemap at most once an hour, so new posts appear without a redeploy
-export const revalidate = 3600;
+// Rebuilt when content is published (Sanity webhook) and at most once a day otherwise
+export const revalidate = 86400;
 
 /** Shape of `sitemapQuery` results; the dates are ISO strings, or null when nothing exists yet. */
 interface SitemapData {
@@ -19,7 +19,7 @@ const toDate = (iso?: string | null) => (iso ? new Date(iso) : undefined);
 
 /**
  * Generates /sitemap.xml: the fixed pages plus every post, with last-modified dates from Sanity.
- * Revalidated hourly; if Sanity fails, only the fixed pages are listed.
+ * Refreshed on publish and daily; if Sanity fails, only the fixed pages are listed.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let data: SitemapData = { posts: [], homeUpdatedAt: null, servicesUpdatedAt: null };

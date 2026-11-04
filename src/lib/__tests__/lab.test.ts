@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { DEFAULT_LAB_ITEMS, getLabItems, getLabTestStats, hostOf, isExternalHref, normalizeLabItem } from "../lab";
+
+const readFileMock = vi.hoisted(() => vi.fn());
+vi.mock("node:fs/promises", () => ({ default: { readFile: readFileMock }, readFile: readFileMock }));
 import { client } from "@/sanity/client";
 
 vi.mock("@/sanity/client", () => ({ client: { fetch: vi.fn() } }));
@@ -69,6 +72,19 @@ describe("The Lab experiments", () => {
     vi.stubGlobal("fetch", fetchMock);
     expect(await getLabTestStats()).toEqual({ passed: 207, total: 208, coverage: 90.6 });
     expect(fetchMock.mock.calls[0][0]).toMatch(/\/test-results\.json$/);
+    // The file only changes on a deploy, so it's cached for a day (fewer Vercel ISR writes)
+    expect(fetchMock.mock.calls[0][1]).toMatchObject({ next: { revalidate: 86_400 } });
+  });
+
+  it("reads the freshly written local file during the build, not the previous deploy's copy", async () => {
+    readFileMock.mockResolvedValueOnce(JSON.stringify({ source: "snapshot", summary: { total: 392, passed: 392, failed: 0 }, coverage: { lines: 96.6 } }));
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubEnv("NEXT_PHASE", "phase-production-build");
+    expect(await getLabTestStats()).toEqual({ passed: 392, total: 392, coverage: 96.6 });
+    expect(readFileMock.mock.calls[0][0]).toMatch(/public[\\/]test-results\.json$/);
+    expect(fetchMock).not.toHaveBeenCalled();
+    vi.unstubAllEnvs();
   });
 
   it("leaves the numbers out when the results can't be loaded", async () => {

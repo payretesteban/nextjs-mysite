@@ -8,8 +8,6 @@ import { CaseProvider } from "./CaseContext";
 import { Calculator, ChangesTable, CostBreakdown } from "./CaseNumbers";
 import FlowExplorer from "./FlowExplorer";
 
-export const revalidate = 60;
-
 export const metadata: Metadata = {
   title: "AI Cost Case: From Agent Sprawl to a Lean AI Flow",
   description:

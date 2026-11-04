@@ -17,6 +17,11 @@ The version shown in the site footer comes from `package.json`.
 
 Versions before 1.0.0 were added retroactively on Sept 24, 2026 by tagging past commits.
 
+## 1.14.1 — 2026-11-04
+
+- Far fewer Vercel ISR writes (Vercel warned the free tier was 75% used). Every page takes the shortest refresh time of the data it uses, and the shared layout loads from Sanity, so every page could be rebuilt every 5 minutes (Services, Site log, Scoping and AI cost case every minute) whenever anyone, bots included, visited. Now the safety-net refresh is once a day and those per-page 1-minute and 1-hour timers are gone; publishing in Sanity still updates the site straight away through the webhook. The sitemap refreshes daily.
+- The Tests card in The Lab reads the new test numbers from the build itself, then caches them per deploy for a day (was hourly).
+
 ## 1.14.0 — 2026-10-14
 
 - A light tip under the 🎨 button invites first-time visitors to "Try the site themes: Circuit, Clean, Retro and more". It appears a couple of seconds after the page loads and fades away after 12 seconds if ignored. Once the visitor opens the theme picker (from the tip or the button), picks a theme anywhere (⌘K menu, seasonal invitation) or closes the tip with ✕, it never shows again. It also stays away while the seasonal invitation (e.g. Halloween) is due, so only one invitation shows at a time.

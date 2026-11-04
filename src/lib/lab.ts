@@ -1,7 +1,11 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { sanityFetch } from "@/sanity/fetch";
 import { labItemsQuery } from "@/sanity/lib/queries";
 import { SITE_ORIGIN } from "./site";
 import type { TestRunResponse } from "./testResults";
+import { BUILD_COMMIT } from "./version";
 
 /**
  * Which preview a Lab card draws (small CSS/SVG pictures, no screenshots). "generic" is a plain
@@ -168,18 +172,34 @@ export interface LabTestStats {
 }
 
 /**
- * Reads the test summary captured at build time (`/test-results.json` on the live site), cached for an
- * hour. Returns null if it can't be loaded, and the Tests card then shows no numbers.
+ * The test run captured at build time. During `next build` it's read from public/test-results.json (the
+ * prebuild step has just written it, while the live site still serves the previous deploy's copy).
+ * Afterwards it's fetched from the deployed site, keyed by commit so each deploy gets its own numbers,
+ * and cached for a day: the file only changes when the site is deployed again.
+ */
+async function loadTestRun(): Promise<TestRunResponse | null> {
+  if (process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD) {
+    try {
+      return JSON.parse(await readFile(path.join(process.cwd(), "public", "test-results.json"), "utf8")) as TestRunResponse;
+    } catch {
+      // No local file: try the live site below
+    }
+  }
+  const res = await fetch(`${SITE_ORIGIN}/test-results.json${BUILD_COMMIT ? `?v=${BUILD_COMMIT}` : ""}`, {
+    next: { revalidate: 86_400 },
+    signal: AbortSignal.timeout(3000),
+  });
+  return res.ok ? ((await res.json()) as TestRunResponse) : null;
+}
+
+/**
+ * Real numbers for the Tests card from the latest build's test run. Returns null if they can't be
+ * loaded, and the Tests card then shows no numbers.
  */
 export async function getLabTestStats(): Promise<LabTestStats | null> {
   try {
-    const res = await fetch(`${SITE_ORIGIN}/test-results.json`, {
-      next: { revalidate: 3600 },
-      signal: AbortSignal.timeout(3000),
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as TestRunResponse;
-    if ("error" in data || !data.summary?.total) return null;
+    const data = await loadTestRun();
+    if (!data || "error" in data || !data.summary?.total) return null;
     return { passed: data.summary.passed, total: data.summary.total, coverage: data.coverage?.lines };
   } catch {
     return null;

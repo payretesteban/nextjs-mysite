@@ -12,9 +12,6 @@ const POST_QUERY = `*[_type == "post" && slug.current == $slug][0]`;
 /** Every post slug, for prebuilding the post pages. */
 const SLUGS_QUERY = `*[_type == "post"]{"slug": slug.current }`;
 
-// Rebuild each post page at most once an hour, so edits in Sanity show up without a redeploy
-export const revalidate = 3600;
-
 /**
  * Prebuilds a page for every post at build time; new slugs are rendered on first visit. If Sanity can't
  * be reached during the build, nothing is prebuilt (instead of failing the deploy).
@@ -31,7 +28,7 @@ export async function generateStaticParams() {
 
 /**
  * A single post page at /{slug}: optional cover image, title and body.
- * Updated when the post is published in Studio (at most an hour otherwise); an unknown slug shows the site's 404 page.
+ * Updated when the post is published in Studio (at most a day otherwise); an unknown slug shows the site's 404 page.
  */
 export default async function PostPage({
   params,

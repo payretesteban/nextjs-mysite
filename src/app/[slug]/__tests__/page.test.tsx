@@ -37,7 +37,7 @@ describe("Post page", () => {
     });
     render(await PostPage({ params: params("testing-in-public") }));
 
-    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("slug.current == $slug"), { slug: "testing-in-public" }, { next: { revalidate: 300, tags: ["sanity"] } });
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("slug.current == $slug"), { slug: "testing-in-public" }, { next: { revalidate: 86400, tags: ["sanity"] } });
     expect(screen.getByRole("heading", { level: 1, name: "Testing in public" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Testing in public" })).toHaveAttribute("src", "https://cdn.example/cover.jpg");
     expect(screen.getByText("Why I show my tests.")).toBeInTheDocument();

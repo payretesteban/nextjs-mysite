@@ -3,8 +3,6 @@ import { Animated } from "@/lib/animations";
 import { getConsultation } from "@/lib/consultation";
 import ScopeWizard from "./ScopeWizard";
 
-export const revalidate = 60;
-
 export const metadata: Metadata = {
   title: "Project Scoping Assistant",
   description: "Answer seven quick questions and get a rough size, timeline, phases and risks for your software project.",

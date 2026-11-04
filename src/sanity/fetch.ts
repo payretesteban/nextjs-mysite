@@ -8,10 +8,12 @@ import { client } from "./client";
 export const SANITY_TAG = "sanity";
 
 /**
- * Safety net if the webhook isn't set up or a call is missed: cached Sanity data is refreshed at least
- * this often (seconds).
+ * Safety net if a webhook call is missed: cached Sanity data is refreshed at least once a day (seconds).
+ * Day to day, publishing in Studio refreshes everything right away through the webhook, so a short
+ * interval here only costs Vercel ISR writes: every page takes the shortest refresh time of the data it
+ * uses, and the layout uses Sanity, so this sets how often every page can be rebuilt.
  */
-export const SANITY_REVALIDATE = 300;
+export const SANITY_REVALIDATE = 86_400;
 
 /**
  * Runs a GROQ query through the shared client with the site's caching: tagged for on-demand

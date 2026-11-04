@@ -7,9 +7,6 @@ import WhyMe from "./WhyMe";
 import ConsultationSection from "./ConsultationSection";
 import { getConsultation } from "@/lib/consultation";
 
-// Content edits in Sanity show up within a minute
-export const revalidate = 60;
-
 /** Page title and description from the services page content in Sanity. */
 export async function generateMetadata(): Promise<Metadata> {
   const { page } = await getServicesPageData();
