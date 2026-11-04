@@ -71,7 +71,8 @@ describe("The Lab experiments", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     expect(await getLabTestStats()).toEqual({ passed: 207, total: 208, coverage: 90.6 });
-    expect(fetchMock.mock.calls[0][0]).toMatch(/\/test-results\.json$/);
+    // On Vercel the address carries the commit (?v=abc1234), so each deploy gets its own cached copy
+    expect(fetchMock.mock.calls[0][0]).toMatch(/\/test-results\.json(\?v=[0-9a-f]+)?$/);
     // The file only changes on a deploy, so it's cached for a day (fewer Vercel ISR writes)
     expect(fetchMock.mock.calls[0][1]).toMatchObject({ next: { revalidate: 86_400 } });
   });

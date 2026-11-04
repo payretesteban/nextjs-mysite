@@ -17,6 +17,10 @@ The version shown in the site footer comes from `package.json`.
 
 Versions before 1.0.0 were added retroactively on Sept 24, 2026 by tagging past commits.
 
+## 1.14.2 — 2026-11-04
+
+- Fixed one test that failed only on Vercel ("reads the latest test numbers from the build's test results"), so the /tests page and The Lab's Tests card showed 392 of 393 passing. On Vercel the test-results address carries the commit (`?v=…`), which the test didn't expect. The site itself was fine.
+
 ## 1.14.1 — 2026-11-04
 
 - Far fewer Vercel ISR writes (Vercel warned the free tier was 75% used). Every page takes the shortest refresh time of the data it uses, and the shared layout loads from Sanity, so every page could be rebuilt every 5 minutes (Services, Site log, Scoping and AI cost case every minute) whenever anyone, bots included, visited. Now the safety-net refresh is once a day and those per-page 1-minute and 1-hour timers are gone; publishing in Sanity still updates the site straight away through the webhook. The sitemap refreshes daily.
