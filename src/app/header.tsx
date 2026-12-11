@@ -10,6 +10,7 @@ import CommandMenu, { Icon, Kbd, iconForUrl, isExternalUrl, type MenuItem } from
 import ThemePicker from "./theme/ThemePicker";
 import { setTheme, useTheme } from "./theme/useTheme";
 import { availableThemes } from "@/lib/themes";
+import { RESUME_PATH } from "@/lib/site";
 
 // Pages that show the same full menu as the homepage
 const FULL_MENU_PATHS = ["/", "/tests", "/performance", "/adventure", "/services", "/posts", "/site-log", "/read-listen", "/scope", "/ai-cost-case"];
@@ -154,6 +155,19 @@ export default function Header({
           },
         });
       }
+    }
+    // The resume PDF, on every page (unless a Sanity link already points to it)
+    if (!links.some((l) => /resume|\bcv\b/i.test(`${l.url} ${l.title}`))) {
+      result.push({
+        id: "resume",
+        label: "Resume",
+        group: "Pages",
+        icon: "resume",
+        href: RESUME_PATH,
+        external: true,
+        hint: "PDF",
+        keywords: "resume cv curriculum vitae pdf experience work history download",
+      });
     }
     // Themes (after hydration, so seasonal ones match today's date)
     if (hydrated) {

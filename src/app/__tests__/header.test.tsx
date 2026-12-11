@@ -215,6 +215,25 @@ describe("Header and ⌘K menu", () => {
     localStorage.clear();
   });
 
+  it("offers the resume PDF on every page, opening in a new tab", () => {
+    renderHeader("/services");
+    const resume = screen.getByText("Resume").closest("a");
+    expect(resume).toHaveAttribute("href", "/resume.pdf");
+    expect(resume).toHaveAttribute("target", "_blank");
+    expect(resume).toHaveTextContent("PDF");
+  });
+
+  it("doesn't add a second resume entry when a Sanity link already points to it", () => {
+    mockUsePathname.mockReturnValue("/");
+    render(
+      <AnimationProvider>
+        <Header links={[...mockLinks, { _id: "cv", title: "My CV", url: "/resume.pdf", category: "main" }]} />
+      </AnimationProvider>
+    );
+    expect(screen.queryByText("Resume")).toBeNull();
+    expect(screen.getByText("My CV").closest("a")).toHaveAttribute("href", "/resume.pdf");
+  });
+
   it("has the theme picker next to the menu button", () => {
     renderHeader();
     expect(screen.getByRole("button", { name: "Theme and colours" })).toBeInTheDocument();

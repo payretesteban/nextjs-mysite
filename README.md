@@ -10,6 +10,7 @@ The source code for my personal website, [estebanpayret.com](https://www.esteban
 | `/services` | Services managed in Sanity; clicking one opens the contact form about that service |
 | `/posts` and `/<slug>` | All posts, and each post's page |
 | `/site-log` | Behind-the-scenes notes from building the site |
+| `/resume.pdf` | My resume as a PDF (also at `/resume`, which redirects there). Linked from the ⌘K menu and the footer. To update it, replace `public/resume.pdf` and redeploy. |
 | `/performance` | Runs a live Lighthouse test through Google PageSpeed Insights |
 | `/tests` | Runs this project's test suite and shows the results and code coverage |
 | `/adventure` | *The Deep Drop*, a small skydiving and cave-diving text adventure |

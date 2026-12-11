@@ -17,6 +17,11 @@ The version shown in the site footer comes from `package.json`.
 
 Versions before 1.0.0 were added retroactively on Sept 24, 2026 by tagging past commits.
 
+## 1.15.0 — 2026-12-11
+
+- Resume: the PDF is now on the site at estebanpayret.com/resume.pdf, with a short address to share from outside, estebanpayret.com/resume (it opens the PDF). It opens in the browser and downloads as "Esteban_Payret_Resume.pdf".
+- A "Resume (PDF)" entry in the ⌘K menu on every page, and a resume icon in the footer next to LinkedIn, GitHub and email. Both open the PDF in a new tab. The PDF is also listed in the sitemap.
+
 ## 1.14.2 — 2026-11-04
 
 - Fixed one test that failed only on Vercel ("reads the latest test numbers from the build's test results"), so the /tests page and The Lab's Tests card showed 392 of 393 passing. On Vercel the test-results address carries the commit (`?v=…`), which the test didn't expect. The site itself was fine.

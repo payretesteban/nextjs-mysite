@@ -37,6 +37,13 @@ describe("Footer", () => {
     expect(screen.getByRole("link", { name: /github/i })).toHaveAttribute("href", "https://github.com/someone");
   });
 
+  it("links to the resume PDF, opening in a new tab", () => {
+    render(<Footer />);
+    const resume = screen.getByRole("link", { name: "Resume (PDF, opens in a new tab)" });
+    expect(resume).toHaveAttribute("href", "/resume.pdf");
+    expect(resume).toHaveAttribute("target", "_blank");
+  });
+
   it("falls back to the default profiles when Sanity has no such links", () => {
     render(<Footer />);
     expect(screen.getByRole("link", { name: /linkedin/i })).toHaveAttribute("href", expect.stringContaining("linkedin.com"));

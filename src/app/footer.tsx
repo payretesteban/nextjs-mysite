@@ -1,4 +1,5 @@
 import type { SanityLink } from "@/lib/types";
+import { RESUME_PATH } from "@/lib/site";
 import { BUILD_COMMIT, SITE_VERSION } from "@/lib/version";
 import { Icon } from "./command-menu";
 import FooterContactButton from "./contact/FooterContactButton";
@@ -12,7 +13,7 @@ const iconButton =
   "inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white";
 
 /**
- * Site footer with LinkedIn, GitHub and contact buttons, plus copyright and site version.
+ * Site footer with LinkedIn, GitHub, resume (PDF) and contact buttons, plus copyright and site version.
  * @param props.links - Sanity links; the LinkedIn and GitHub URLs are taken from here when present.
  */
 export default function Footer({ links = [] }: { links?: SanityLink[] }) {
@@ -39,6 +40,9 @@ export default function Footer({ links = [] }: { links?: SanityLink[] }) {
             <Icon name={s.icon} className="h-[18px] w-[18px]" />
           </a>
         ))}
+        <a href={RESUME_PATH} target="_blank" rel="noopener" aria-label="Resume (PDF, opens in a new tab)" title="Resume (PDF)" className={iconButton}>
+          <Icon name="resume" className="h-[18px] w-[18px]" />
+        </a>
         <FooterContactButton className={iconButton} />
       </nav>
       © {new Date().getFullYear()} Esteban Payret
