@@ -25,11 +25,20 @@ function Topics({ summary }: { summary: UserSummary }) {
   );
 }
 
+interface RankCardProps {
+  summary: UserSummary;
+  onReset: () => void;
+  /** "card": the framed card beside the question on wide screens. "sheet": the same content in the phone panel. */
+  variant?: "card" | "sheet";
+  /** Extra actions at the bottom (the phone panel adds "Browse all questions"). */
+  children?: React.ReactNode;
+}
+
 /**
  * The visitor's rank (creature, name, joke), how many right answers until the next one, overall
- * numbers, progress by topic, and the reset. Topics fold away on small screens.
+ * numbers, progress by topic, and the reset.
  */
-export default function RankCard({ summary, onReset }: { summary: UserSummary; onReset: () => void }) {
+export default function RankCard({ summary, onReset, variant = "card", children }: RankCardProps) {
   const [confirming, setConfirming] = useState(false);
   const { masteredQuestions: mastered, totalQuestions: total } = summary;
   const rank = rankFor(mastered, total);
@@ -38,10 +47,14 @@ export default function RankCard({ summary, onReset }: { summary: UserSummary; o
   const attempts = summary.correctAttempts + summary.wrongAttempts;
 
   return (
-    <section data-gym-card aria-label="Your progress" className={CARD}>
-      <p className="font-mono text-xs tracking-widest text-slate-600 uppercase dark:text-slate-400">Your rank</p>
-      <div className="mt-3 flex items-center gap-4 lg:flex-col lg:text-center">
-        <span aria-hidden="true" className="text-5xl leading-none lg:text-6xl">
+    <section
+      data-gym-card={variant === "card" ? "" : undefined}
+      aria-label={variant === "card" ? "Your progress" : "Rank details"}
+      className={variant === "card" ? CARD : ""}
+    >
+      {variant === "card" && <p className="font-mono text-xs tracking-widest text-slate-600 uppercase dark:text-slate-400">Your rank</p>}
+      <div className={`flex items-center gap-4 ${variant === "card" ? "mt-3 flex-col text-center" : ""}`}>
+        <span aria-hidden="true" className={variant === "card" ? "text-6xl leading-none" : "text-5xl leading-none"}>
           {rank.emoji}
         </span>
         <div>
@@ -86,18 +99,12 @@ export default function RankCard({ summary, onReset }: { summary: UserSummary; o
         ))}
       </dl>
 
-      {/* Wide screens: always open; small screens: folded so the question comes first */}
-      <div className="mt-5 hidden lg:block">
+      <div className="mt-5">
         <Topics summary={summary} />
       </div>
-      <details className="mt-4 lg:hidden">
-        <summary className="cursor-pointer text-sm font-semibold text-sky-800 dark:text-sky-300">Progress by topic</summary>
-        <div className="mt-3">
-          <Topics summary={summary} />
-        </div>
-      </details>
 
-      <div className="mt-5 text-sm">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
+        {children}
         {confirming ? (
           <div role="alertdialog" aria-label="Confirm reset" className="rounded-xl bg-rose-50 p-3 dark:bg-rose-950/30">
             <p className="text-slate-800 dark:text-slate-200">Erase all your answers and go back to Brainless Slug? This can&apos;t be undone.</p>

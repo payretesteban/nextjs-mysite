@@ -39,7 +39,12 @@ export function CategoryBadge({ category }: { category: Category }) {
 export function CategoryFilter({ value, onChange }: { value: Category | null; onChange: (category: Category | null) => void }) {
   const options: (Category | null)[] = [null, ...CATEGORIES];
   return (
-    <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+    // Phones: one row that scrolls sideways (bleeding to the screen edges); wider screens: wraps
+    <div
+      className="-mx-8 flex gap-2 overflow-x-auto px-8 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+      role="group"
+      aria-label="Filter by category"
+    >
       {options.map((option) => (
         <button
           key={option ?? "all"}
@@ -47,7 +52,7 @@ export function CategoryFilter({ value, onChange }: { value: Category | null; on
           data-gym-chip
           aria-pressed={option === value}
           onClick={() => onChange(option)}
-          className="rounded-full border border-slate-200 px-3 py-1.5 text-sm text-slate-700 transition-colors hover:border-sky-400 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-pressed:border-sky-700 aria-pressed:bg-sky-700 aria-pressed:font-semibold aria-pressed:text-white dark:border-slate-700 dark:text-slate-300 dark:hover:border-sky-500 dark:hover:text-white dark:aria-pressed:border-sky-400 dark:aria-pressed:bg-sky-400 dark:aria-pressed:text-slate-950"
+          className="shrink-0 rounded-full border border-slate-200 px-3 py-1.5 text-sm text-slate-700 transition-colors hover:border-sky-400 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-pressed:border-sky-700 aria-pressed:bg-sky-700 aria-pressed:font-semibold aria-pressed:text-white dark:border-slate-700 dark:text-slate-300 dark:hover:border-sky-500 dark:hover:text-white dark:aria-pressed:border-sky-400 dark:aria-pressed:bg-sky-400 dark:aria-pressed:text-slate-950"
         >
           {option ?? "All"}
         </button>

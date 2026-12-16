@@ -301,3 +301,13 @@ html[data-fun="deepdrop"][data-fun-calm] body::after {
 }
 
 
+
+/* Tech interview gym on phones and tablets: keep the footer and the seasonal invitation clear of the rank bar */
+@media (width < 64rem) {
+  html:has([data-gym-dock]) footer {
+    padding-bottom: 7rem;
+  }
+  html:has([data-gym-dock]) [aria-label="Seasonal theme"] {
+    bottom: 6.5rem;
+  }
+}

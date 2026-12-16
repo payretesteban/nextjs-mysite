@@ -10,13 +10,18 @@ import { RankUp, SharedRank } from "./Celebrations";
 import { CategoryFilter } from "./parts";
 import QuestionBrowser from "./QuestionBrowser";
 import RankCard from "./RankCard";
+import RankDock from "./RankDock";
 import { useActiveQuestion } from "./useActiveQuestion";
 import { PAGE_SIZE, useQuestions } from "./useQuestions";
 import { useSummary } from "./useSummary";
 
+/** id of the "Browse all questions" panel, so the phone rank panel can open it. */
+const BROWSER_ID = "all-questions";
+
 /**
  * The Tech interview gym (design B): the rank card with progress by topic on the left, the topic filter,
- * the active question and "Browse all questions" on the right (stacked on phones). After each answer it
+ * the active question and "Browse all questions" on the right. Below lg (phones, tablets) the question
+ * comes first and the rank moves to a bar pinned to the bottom of the screen (RankDock). After each answer it
  * checks the rank and shows "Rank up!" when the visitor climbs. A shared link (?rank=duck) shows a banner.
  * Everything runs in the browser: questions come from /interview/questions.json, progress stays in storage.
  */
@@ -67,20 +72,34 @@ export default function InterviewGym() {
     questionRef.current?.scrollIntoView?.({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
 
+  /** Opens "Browse all questions" and scrolls to it (from the phone rank panel). */
+  const browse = () => {
+    const el = document.getElementById(BROWSER_ID) as HTMLDetailsElement | null;
+    if (!el) return;
+    el.open = true;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView?.({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
   const activeId = active.state.phase === "ready" ? active.state.question.id : null;
   const totalPages = list.state.status === "ready" ? Math.max(1, Math.ceil(list.state.data.total / PAGE_SIZE)) : 1;
   const state = active.state;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start">
-      <aside className="lg:sticky lg:top-24">
+    <div className="grid gap-6 pb-24 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:pb-0">
+      <aside className="hidden lg:sticky lg:top-24 lg:block">
         {summary.status === "ready" && <RankCard summary={summary.data} onReset={() => void handleReset()} />}
         {summary.status === "loading" && <div className="h-40 animate-pulse rounded-2xl bg-slate-100 motion-reduce:animate-none dark:bg-slate-900" />}
       </aside>
 
       <div className="min-w-0 space-y-4">
         {sharedRank && !hideShared && <SharedRank rank={sharedRank} onClose={() => setHideShared(true)} />}
-        {rankUp && <RankUp rank={rankUp.rank} previous={rankUp.previous} onClose={() => setRankUp(null)} />}
+        {rankUp && (
+          // Phones: floats just above the rank bar; wide screens: above the question
+          <div className="fixed inset-x-3 bottom-28 z-30 lg:static">
+            <RankUp rank={rankUp.rank} previous={rankUp.previous} onClose={() => setRankUp(null)} />
+          </div>
+        )}
 
         <CategoryFilter value={category} onChange={changeCategory} />
 
@@ -121,6 +140,7 @@ export default function InterviewGym() {
         </section>
 
         <QuestionBrowser
+          id={BROWSER_ID}
           state={list.state}
           activeId={activeId}
           page={page}
@@ -130,6 +150,15 @@ export default function InterviewGym() {
           onRetry={list.retry}
         />
       </div>
+
+      {summary.status === "ready" && (
+        <RankDock
+          summary={summary.data}
+          onReset={() => void handleReset()}
+          onNext={state.phase === "ready" && state.result ? () => void active.next() : null}
+          onBrowse={browse}
+        />
+      )}
     </div>
   );
 }

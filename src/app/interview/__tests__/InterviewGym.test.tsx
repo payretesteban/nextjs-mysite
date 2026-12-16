@@ -233,4 +233,42 @@ describe("Tech interview gym", () => {
     expect(alerts[0]).toHaveTextContent(/HTTP 500/);
     expect(screen.getAllByRole("button", { name: /try again/i }).length).toBeGreaterThan(0);
   });
+  describe("rank bar on phones", () => {
+    const dockButton = () => screen.getByRole("button", { name: /show your progress/i });
+    const sheet = () => screen.getByRole("dialog", { name: /your rank and progress/i });
+
+    it("shows the rank and the next goal, and opens the full rank panel", async () => {
+      const user = await renderGym();
+      expect(dockButton()).toHaveTextContent("Brainless Slug");
+      expect(dockButton()).toHaveTextContent("0/10");
+      expect(dockButton()).toHaveTextContent(/1 more → .*Primordial Bug/);
+      await user.click(dockButton());
+      const details = within(sheet()).getByRole("region", { name: /rank details/i });
+      expect(within(details).getByTestId("rank-name")).toHaveTextContent("Brainless Slug");
+      expect(details).toHaveTextContent(/React/);
+      await user.click(within(sheet()).getByRole("button", { name: "Close" }));
+      expect(screen.queryByRole("region", { name: /rank details/i })).toBeNull();
+    });
+
+    it('shows "Next" in the bar once the question is graded, and it moves on', async () => {
+      const user = await renderGym();
+      const dock = () => document.querySelector("[data-gym-dock]") as HTMLElement;
+      expect(within(dock()).queryByRole("button", { name: /next question/i })).toBeNull();
+      await user.click(within(activeRegion()).getByRole("button", { name: "Option A" }));
+      await user.click(await within(dock()).findByRole("button", { name: /next question/i }));
+      await waitFor(() => expect(heading()).toHaveTextContent("Question 2"));
+      expect(within(dock()).queryByRole("button", { name: /next question/i })).toBeNull();
+    });
+
+    it('"Browse all questions" in the panel opens the list', async () => {
+      render(<InterviewGym />);
+      await within(await screen.findByRole("region", { name: /active question/i })).findByRole("heading", { level: 2 });
+      const browser = document.getElementById("all-questions") as HTMLDetailsElement;
+      expect(browser.open).toBe(false);
+      await user.click(await screen.findByRole("button", { name: /show your progress/i }));
+      await user.click(within(sheet()).getByRole("button", { name: "Browse all questions" }));
+      expect(browser.open).toBe(true);
+      expect(screen.queryByRole("region", { name: /rank details/i })).toBeNull();
+    });
+  });
 });

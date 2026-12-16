@@ -5,6 +5,7 @@ import type { LoadState, Page, Question } from "@/lib/interview/types";
 import { CategoryBadge, RichText } from "./parts";
 
 interface QuestionBrowserProps {
+  id?: string;
   state: LoadState<Page<Question>>;
   activeId: string | null;
   page: number;
@@ -18,10 +19,10 @@ interface QuestionBrowserProps {
  * "Browse all questions": a folded list (current topic filter, least-practised first) where any question can
  * be picked as the active one, with Previous / Next pages.
  */
-export default function QuestionBrowser({ state, activeId, page, totalPages, onSelect, onPage, onRetry }: QuestionBrowserProps) {
+export default function QuestionBrowser({ id, state, activeId, page, totalPages, onSelect, onPage, onRetry }: QuestionBrowserProps) {
   const total = state.status === "ready" ? state.data.total : null;
   return (
-    <details className="group rounded-2xl border border-slate-200 dark:border-slate-800">
+    <details id={id} className="group scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800">
       <summary className="flex cursor-pointer list-none items-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold text-sky-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-sky-300 dark:hover:bg-slate-900">
         <span aria-hidden="true" className="transition-transform group-open:rotate-90 motion-reduce:transition-none">
           ▸

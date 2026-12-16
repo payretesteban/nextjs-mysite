@@ -17,6 +17,13 @@ The version shown in the site footer comes from `package.json`.
 
 Versions before 1.0.0 were added retroactively on Sept 24, 2026 by tagging past commits.
 
+## 1.16.1 — 2026-12-16
+
+- Tech interview gym on phones and tablets: the question now shows first, without scrolling. The intro is hidden on phones and the topic filter is one row that scrolls sideways.
+- Your rank stays in view in a slim bar pinned to the bottom of the screen: rank, progress bar and how many right answers until the next rank. Tap it to open a panel with the full rank card, progress by topic, "Browse all questions" and the reset. Close the panel by swiping it down, tapping outside it, pressing Esc or tapping "Close".
+- After you answer, "Next" sits in that bar, where your thumb is. Wide screens are unchanged.
+- The reset button is disabled until you have answered something.
+
 ## 1.16.0 — 2026-12-16
 
 - New Lab page: **Tech interview gym** at /interview. 150 multiple-choice questions on React, JavaScript, TypeScript, CSS, front-end architecture, backend and APIs, each with an explanation. One question at a time (answers shuffled, keys 1–4 or A–D to answer, Enter for the next one), a topic filter, and "Browse all questions" to pick any of them.

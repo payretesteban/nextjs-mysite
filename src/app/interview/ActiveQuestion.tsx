@@ -68,9 +68,11 @@ export default function ActiveQuestion({ question, options, selected, result, su
     if (question.id !== firstQuestion.current) heading.current?.focus({ preventScroll: true });
   }, [question.id]);
 
-  // Once graded, put focus on "Next question"
+  // Once graded, put focus on the visible "Next question" (in the card on wide screens, in the rank bar on phones)
   useEffect(() => {
-    if (result) nextButton.current?.focus({ preventScroll: true });
+    if (!result) return;
+    const visible = Array.from(document.querySelectorAll<HTMLElement>("[data-gym-next]")).find((el) => el.offsetParent !== null);
+    (visible ?? nextButton.current)?.focus({ preventScroll: true });
   }, [result]);
 
   // Keyboard shortcuts
@@ -157,7 +159,8 @@ export default function ActiveQuestion({ question, options, selected, result, su
       )}
 
       {result ? (
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+        // Phones use the "Next" in the rank bar at the bottom of the screen
+        <div className="mt-4 hidden flex-wrap items-center gap-3 lg:flex">
           <button
             ref={nextButton}
             type="button"
@@ -171,7 +174,7 @@ export default function ActiveQuestion({ question, options, selected, result, su
           <span className="hidden text-xs text-slate-600 sm:inline dark:text-slate-400">or press Enter</span>
         </div>
       ) : (
-        <p className="mt-4 hidden text-xs text-slate-600 sm:block dark:text-slate-400">Tip: press 1–4 (or A–D) to answer.</p>
+        <p className="mt-4 hidden text-xs text-slate-600 lg:block dark:text-slate-400">Tip: press 1–4 (or A–D) to answer.</p>
       )}
     </div>
   );
