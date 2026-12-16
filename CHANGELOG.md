@@ -17,6 +17,13 @@ The version shown in the site footer comes from `package.json`.
 
 Versions before 1.0.0 were added retroactively on Sept 24, 2026 by tagging past commits.
 
+## 1.16.0 — 2026-12-16
+
+- New Lab page: **Tech interview gym** at /interview. 150 multiple-choice questions on React, JavaScript, TypeScript, CSS, front-end architecture, backend and APIs, each with an explanation. One question at a time (answers shuffled, keys 1–4 or A–D to answer, Enter for the next one), a topic filter, and "Browse all questions" to pick any of them.
+- A rank card shows your progress by topic and a humorous rank, from 🐌 Brainless Slug through 🦆 Rubber Duck Apprentice and 🦊 Senior Fox to 🧙 Technical Super Wizard (every question right). Your rank counts questions whose latest answer was right. Climbing a rank shows a "Rank up!" card with a "Share my rank" link; opening a shared link shows that rank as a dare.
+- Everything runs in the browser (progress saved per browser), so the page costs nothing to run on Vercel. That means the answers can be found in the browser's developer tools; this is intentional (see the README).
+- The gym has a Lab card with its own small preview, a trophy icon in the ⌘K menu, a place in the sitemap and its own group on the /tests page.
+
 ## 1.15.0 — 2026-12-11
 
 - Resume: the PDF is now on the site at estebanpayret.com/resume.pdf, with a short address to share from outside, estebanpayret.com/resume (it opens the PDF). It opens in the browser and downloads as "Esteban_Payret_Resume.pdf".

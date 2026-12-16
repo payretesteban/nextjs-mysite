@@ -17,6 +17,7 @@ The source code for my personal website, [estebanpayret.com](https://www.esteban
 | `/read-listen` | Read & Listen: short AI-written texts in two languages side by side, from A1 to C2, read aloud by the browser |
 | `/ai-cost-case` | AI Cost Case: a demo case study of a fictional company's AI agents, with a before/after flow diagram, where the money went, the redesign and a cost calculator |
 | `/scope` | Project Scoping Assistant: seven questions, then a rough size, week range, phases, what moves the estimate, risks and an AI-written summary |
+| `/interview` | Tech interview gym: 150 multiple-choice questions (React, JavaScript, TypeScript, CSS, front-end architecture, backend, APIs) with explanations, progress by topic and a humorous rank from 🐌 Brainless Slug to 🧙 Technical Super Wizard |
 
 Other features: a ⌘K / Ctrl+K command menu, a site-wide "fun mode", a 404 page, a sitemap and robots.txt, and the site version in the footer.
 
@@ -91,6 +92,13 @@ If Sanity can't be reached, pages still render: the header and footer fall back 
 ## Themes
 
 The 🎨 button in the header (and the ⌘K menu) switches between themes: Circuit (the default, based on my business card), Clean (with System / Light / Dark), High contrast, Retro CRT and seasonal ones like Halloween (in the picker Oct 1 – Nov 1; the corner invitation shows from Oct 15). The list lives in `src/lib/themes.ts` and the colours in `src/app/themes.css`; themes re-tint Tailwind's colour scales on top of the dark-mode styles, so components need no theme-specific classes. The choice is saved in the browser and applied by a tiny script in `<head>` before the page paints. Add `?theme=halloween` to any address to preview a theme out of season.
+
+## Tech interview gym (/interview)
+
+- Questions live in `public/interview/questions.json` (`id`, `kind`, `category`, `prompt`, `options`, `correctIndex`, `explanation`; topics in `src/lib/interview/types.ts`). Wrap code in backticks to show it in a code font. `src/lib/interview/__tests__/questionsData.test.ts` checks the file (unique ids, answers spread across positions, no "longest option is right" giveaway, at least 15 per topic).
+- **Grading happens in the browser, on purpose.** The file includes the answers, so anyone can see them in the browser's developer tools. That keeps the page completely static: no server call per answer, nothing that counts against Vercel's free tier. Grading on the server (an API route that returns only right/wrong and the explanation) would hide them, at the cost of one function call per answer.
+- Progress is saved per browser (`localStorage` key `ep-interview-progress-v1`). The rank is the share of all questions whose latest answer was right; ranks and jokes are in `src/lib/interview/ranks.ts`. "Share my rank" links to `/interview?rank=<id>`, which shows that rank as a banner.
+- Ported from a standalone Vite practice app; the logic (`api.ts`, `sorting.ts`, `progressStore.ts`, `stats.ts`) and its tests came over almost unchanged, the screens were rebuilt with the site's styles so every theme applies.
 
 ## Tests
 

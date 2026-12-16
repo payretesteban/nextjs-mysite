@@ -11,9 +11,9 @@ import { BUILD_COMMIT } from "./version";
  * Which preview a Lab card draws (small CSS/SVG pictures, no screenshots). "generic" is a plain
  * picture for experiments that don't have their own yet.
  */
-export type LabPreview = "game" | "readListen" | "performance" | "tests" | "scope" | "aiCost" | "website" | "generic";
+export type LabPreview = "game" | "readListen" | "performance" | "tests" | "scope" | "aiCost" | "quiz" | "website" | "generic";
 
-const PREVIEWS: LabPreview[] = ["game", "readListen", "performance", "tests", "scope", "aiCost", "website", "generic"];
+const PREVIEWS: LabPreview[] = ["game", "readListen", "performance", "tests", "scope", "aiCost", "quiz", "website", "generic"];
 
 /** One experiment shown in the homepage's "The Lab" section (edited in Sanity as "Lab experiment"). */
 export interface LabItem {
@@ -62,6 +62,16 @@ export const DEFAULT_LAB_ITEMS: LabItem[] = [
     tech: ["Cost model", "SVG"],
     status: "live",
     preview: "aiCost",
+  },
+  {
+    _id: "lab-interview",
+    href: "/interview",
+    title: "Tech Interview Gym",
+    blurb: "150 interview questions with explanations, from React to APIs.",
+    question: "Can practice feel like a game, from Brainless Slug to Super Wizard?",
+    tech: ["React", "TypeScript"],
+    status: "live",
+    preview: "quiz",
   },
   {
     _id: "lab-read-listen",

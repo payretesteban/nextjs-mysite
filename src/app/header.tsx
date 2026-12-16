@@ -13,7 +13,7 @@ import { availableThemes } from "@/lib/themes";
 import { RESUME_PATH } from "@/lib/site";
 
 // Pages that show the same full menu as the homepage
-const FULL_MENU_PATHS = ["/", "/tests", "/performance", "/adventure", "/services", "/posts", "/site-log", "/read-listen", "/scope", "/ai-cost-case"];
+const FULL_MENU_PATHS = ["/", "/tests", "/performance", "/adventure", "/services", "/posts", "/site-log", "/read-listen", "/scope", "/ai-cost-case", "/interview"];
 
 /** Subscribe function for useSyncExternalStore when the value never changes after load. */
 const noopSubscribe = () => () => {};

@@ -1,0 +1,2102 @@
+[
+  {
+    "id": "react-1",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "An effect subscribes to a chat room using `roomId` as a dependency and returns an unsubscribe function. When does React call that cleanup?",
+    "options": [
+      "Before the effect re-runs because roomId changed, and on unmount",
+      "After every render, regardless of what the dependency array says",
+      "Only when the component unmounts, never between dependency changes",
+      "Right after the effect runs, once the new subscription is ready"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cleanup runs before each re-run of the effect (when a dependency changed) and once more on unmount. That is what keeps subscriptions from leaking or doubling up."
+  },
+  {
+    "id": "js-1",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What is the output order?\n\nconsole.log('A')\nsetTimeout(() => console.log('B'), 0)\nPromise.resolve().then(() => console.log('C'))\nconsole.log('D')",
+    "options": [
+      "A, C, D, B",
+      "A, D, C, B",
+      "A, D, B, C",
+      "A, B, C, D"
+    ],
+    "correctIndex": 1,
+    "explanation": "Synchronous code runs first (A, D). Then the microtask queue drains (promise callback C) before the event loop picks the next macrotask (the setTimeout callback B)."
+  },
+  {
+    "id": "ts-1",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What is the key difference between `unknown` and `any`?",
+    "options": [
+      "`any` only accepts object values, while `unknown` accepts primitives too",
+      "They behave identically; `unknown` is just a newer alias for `any`",
+      "`unknown` accepts any value but must be narrowed before use",
+      "`unknown` skips type checking, while `any` requires explicit narrowing"
+    ],
+    "correctIndex": 2,
+    "explanation": "`unknown` is the type-safe top type: you can assign anything to it, but you must narrow (typeof, instanceof, type guards) before using it. `any` opts out of checking entirely."
+  },
+  {
+    "id": "css-1",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "Which of these creates a new stacking context?",
+    "options": [
+      "An element with `position: static` and `z-index: 10`",
+      "An element with `display: inline-block` only",
+      "An element with `visibility: hidden`",
+      "An element with `opacity` set to `0.99`"
+    ],
+    "correctIndex": 3,
+    "explanation": "opacity below 1 creates a stacking context, as do transform, filter, isolation: isolate, will-change and positioned elements with a z-index. z-index has no effect on static elements."
+  },
+  {
+    "id": "arch-1",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "Which approach best fits server state, such as a list of users fetched from an API, in a data-heavy React app?",
+    "options": [
+      "A cache owned by a query layer (TanStack Query, SWR) with dedup and revalidation",
+      "A global Redux store populated on load and then kept in sync by hand through reducers and thunks",
+      "React Context that holds the fetched list so every component can read it",
+      "Local component state per screen, refetched manually each time it mounts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Server state is remote, shared and can go stale. A query/cache layer gives you caching, request deduplication, background refetching and retries, and keeps it separate from local UI state."
+  },
+  {
+    "id": "back-1",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "Which set of HTTP methods is defined as idempotent?",
+    "options": [
+      "GET, HEAD and POST",
+      "GET, PUT and DELETE",
+      "GET, POST and PATCH",
+      "POST, PUT and PATCH"
+    ],
+    "correctIndex": 1,
+    "explanation": "Idempotent means repeating the request has the same effect as sending it once. GET, PUT, DELETE (plus HEAD and OPTIONS) qualify. POST generally does not, and PATCH is not guaranteed to be."
+  },
+  {
+    "id": "api-1",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "A client creates a resource with POST and it succeeds. Which response is most appropriate?",
+    "options": [
+      "202 Accepted, with the resource to be created asynchronously",
+      "204 No Content, since the client already knows what it sent",
+      "201 Created with a Location header for the new resource",
+      "200 OK with an empty body and no further metadata"
+    ],
+    "correctIndex": 2,
+    "explanation": "201 Created signals a new resource exists, and the Location header tells the client where. 202 is for work accepted but not yet completed."
+  },
+  {
+    "id": "react-2",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "In one click handler, `count` is 0 and you call `setCount(count + 1)` three times. What is `count` on the next render?",
+    "options": [
+      "3",
+      "0",
+      "2",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each call reads the same snapshot (count = 0), so all three queue 'set to 1'. Use the updater form, `setCount(c => c + 1)`, to chain updates and get 3."
+  },
+  {
+    "id": "js-2",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What does this log?\n\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0)\n}",
+    "options": [
+      "3 3 3",
+      "0 1 2",
+      "2 2 2",
+      "0 0 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "`var` is function-scoped, so all callbacks share one `i`, which is 3 when the timers fire. Using `let` creates a fresh binding per iteration and prints 0 1 2."
+  },
+  {
+    "id": "ts-2",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does the `satisfies` operator do?",
+    "options": [
+      "Widens the value to the annotated type, like a type annotation does",
+      "Checks a value against a type while keeping its narrower inferred type",
+      "Casts a value to a type and silences any compiler errors on it",
+      "Adds a runtime validation step that throws an error whenever the value's shape differs"
+    ],
+    "correctIndex": 1,
+    "explanation": "`satisfies` validates against a type without widening: `const x = { a: 1 } satisfies Record<string, number>` still has the literal key `a`, unlike an annotation."
+  },
+  {
+    "id": "css-2",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "What is the main difference between Flexbox and Grid?",
+    "options": [
+      "Flexbox cannot wrap items onto new lines, while Grid wraps automatically",
+      "Grid is meant for whole pages only, while Flexbox is meant for components only",
+      "Flexbox lays out one dimension at a time; Grid handles rows and columns together",
+      "Grid only supports fixed pixel sizes, while Flexbox supports fractional units"
+    ],
+    "correctIndex": 2,
+    "explanation": "Flexbox is one-dimensional (a row or a column, with wrapping). Grid is two-dimensional. They are often combined: Grid for the page structure, Flexbox inside the cells."
+  },
+  {
+    "id": "arch-2",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "How do you make users download a route's code only when they visit that route?",
+    "options": [
+      "Tree-shaking, so unused routes are removed from the bundle",
+      "Minifying and gzipping so the full bundle downloads faster",
+      "Hosting every dependency on a CDN so the browser caches them",
+      "Dynamic `import()` (e.g. `React.lazy`) at route boundaries"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dynamic `import()` tells the bundler to emit a separate chunk loaded on demand. Splitting at routes gives the biggest wins with the least complexity."
+  },
+  {
+    "id": "back-2",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What is the N+1 query problem?",
+    "options": [
+      "One query for a list, then one extra query per row for related data",
+      "A query that returns N+1 columns because of an extra join",
+      "N+1 clients opening database connections at the same moment and exhausting the pool",
+      "A table with N indexes plus one more that slows every insert"
+    ],
+    "correctIndex": 0,
+    "explanation": "1 query for the list plus N queries for each row's relation. Fix it with joins, batched `IN (...)` queries or a DataLoader-style batching layer."
+  },
+  {
+    "id": "api-2",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "Why is cursor-based pagination often preferred over offset-based pagination for large, changing datasets?",
+    "options": [
+      "It is required by the REST specification for any list endpoint",
+      "It stays stable when rows are inserted or deleted between page requests",
+      "It lets clients jump straight to any page number they choose",
+      "It needs no consistent sort order, unlike offset-based pagination"
+    ],
+    "correctIndex": 1,
+    "explanation": "With offsets, an insert shifts rows so items repeat or are skipped, and the database still scans the skipped rows. A cursor ('after this key') is stable and index-friendly. The cost is no random page access."
+  },
+  {
+    "id": "react-3",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "What does `React.memo` do?",
+    "options": [
+      "Stores API responses so repeated fetches reuse the earlier data",
+      "Prevents state updates on a component that has already unmounted",
+      "Skips re-rendering when props are shallowly equal to the previous ones",
+      "Caches the result of expensive calculations done inside a component between renders"
+    ],
+    "correctIndex": 2,
+    "explanation": "It wraps a component and compares props with `Object.is` per prop. Inline objects, arrays or functions as props defeat it unless they are stabilized with useMemo/useCallback."
+  },
+  {
+    "id": "js-3",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What is `this` inside an arrow function?",
+    "options": [
+      "It is determined by how the arrow function is called",
+      "It is always `undefined`, even outside of strict mode",
+      "It is always the global object, like in a plain function",
+      "It is inherited lexically from the enclosing scope"
+    ],
+    "correctIndex": 3,
+    "explanation": "Arrow functions have no own `this`; they capture it from where they are defined. That is why they work for callbacks in class methods, and why they cannot be rebound with call/apply/bind."
+  },
+  {
+    "id": "ts-3",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "Given `type Shape = { kind: 'circle'; r: number } | { kind: 'square'; side: number }`, how do you guarantee a `switch` on `kind` handles every case?",
+    "options": [
+      "Assign the value to a `never` variable in the default branch",
+      "Add a `default` branch that returns a fallback value like 0",
+      "Cast the switch value with `as Shape` before the switch",
+      "Declare `kind` as a plain `string` so any case is allowed"
+    ],
+    "correctIndex": 0,
+    "explanation": "After all cases are handled the value narrows to `never`. If someone adds a new variant and forgets a case, the `never` assignment fails to compile. This is the exhaustiveness check pattern."
+  },
+  {
+    "id": "css-3",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "Two adjacent block siblings have `margin-bottom: 20px` on the first and `margin-top: 30px` on the second. What gap appears between them?",
+    "options": [
+      "25px",
+      "30px",
+      "50px",
+      "20px"
+    ],
+    "correctIndex": 1,
+    "explanation": "Adjacent vertical margins collapse to the larger of the two. Flex and grid items, floats and padding/border between the elements prevent collapsing."
+  },
+  {
+    "id": "arch-3",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "Which Core Web Vital measures how quickly a page responds to user interactions?",
+    "options": [
+      "CLS (Cumulative Layout Shift)",
+      "FCP (First Contentful Paint)",
+      "INP (Interaction to Next Paint)",
+      "LCP (Largest Contentful Paint)"
+    ],
+    "correctIndex": 2,
+    "explanation": "INP replaced FID as the responsiveness metric. LCP measures loading, CLS measures visual stability, and TTFB is a server-side diagnostic metric, not a Core Web Vital."
+  },
+  {
+    "id": "back-3",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What does `Cache-Control: max-age=60, stale-while-revalidate=300` allow a cache to do?",
+    "options": [
+      "Cached for 360 seconds in total, with no revalidation afterwards",
+      "Fresh for 60s, after which the cache must refuse to serve it",
+      "Fresh for 300s, then stale for 60s only if the origin errors out",
+      "Fresh for 60s, then served stale for up to 300s while it revalidates"
+    ],
+    "correctIndex": 3,
+    "explanation": "After max-age expires the cache can still answer instantly with the stale copy while it fetches a fresh one in the background, trading a little freshness for latency."
+  },
+  {
+    "id": "api-3",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "What is a main trade-off of GraphQL compared to REST?",
+    "options": [
+      "Clients choose exact fields, but HTTP caching and cost control get harder",
+      "It cannot return nested data in one response, so clients must make many small requests",
+      "It needs one endpoint per resource, like REST, plus a schema file",
+      "It only runs over WebSockets, so it cannot be used from browsers"
+    ],
+    "correctIndex": 0,
+    "explanation": "A single POST endpoint with client-shaped queries solves over- and under-fetching, but loses simple URL-based HTTP caching and makes it easy to send expensive queries without depth or cost limits."
+  },
+  {
+    "id": "react-4",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "Why is using the array index as `key` in a list problematic?",
+    "options": [
+      "React ignores numeric keys and falls back to full remounting",
+      "Reordering or inserting items makes state attach to the wrong rows",
+      "Index keys must be strings, and numbers make React skip the diff",
+      "Computing an index on every render is slow for long lists"
+    ],
+    "correctIndex": 1,
+    "explanation": "Keys identify items across renders. With index keys, inserting at the top shifts every key, so input values, focus and component state stick to the wrong row. Use a stable id."
+  },
+  {
+    "id": "js-4",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "`Promise.all([a, b, c])` — what happens if `b` rejects?",
+    "options": [
+      "It rejects right away and also cancels a and c mid-flight",
+      "It resolves with `undefined` in b's slot and continues normally",
+      "It rejects right away with b's reason; a and c keep running",
+      "It waits for all three, then resolves with b's error in the array"
+    ],
+    "correctIndex": 2,
+    "explanation": "Promise.all fails fast. Promises cannot be cancelled, so the others still run. If you need every outcome, use Promise.allSettled."
+  },
+  {
+    "id": "ts-4",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "`const q = { x: 1, y: 2 }` and then `const p: { x: number } = q`. Does this compile?",
+    "options": [
+      "No: the extra property `y` is reported as an excess property on the assigned variable",
+      "No: both sides must have exactly the same set of properties",
+      "Yes, but only when `strict` mode is turned off in tsconfig",
+      "Yes: excess property checks apply only to fresh object literals"
+    ],
+    "correctIndex": 3,
+    "explanation": "TypeScript is structurally typed: `q` has everything `{ x: number }` needs. The excess property error only appears when you assign an object literal directly, e.g. `const p: { x: number } = { x: 1, y: 2 }`."
+  },
+  {
+    "id": "css-4",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "A flex child holding long text overflows its container instead of shrinking. What is the usual fix?",
+    "options": [
+      "Set `min-width: 0` on the flex child so it can shrink",
+      "Set `flex-grow: 0` on the child so it stops expanding",
+      "Set `overflow: visible` on the container to reveal the text",
+      "Set `display: block` on the flex container to disable flex"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flex items default to `min-width: auto`, meaning they will not shrink below their content size. `min-width: 0` (or `overflow: hidden`) lets them shrink so text can wrap or truncate."
+  },
+  {
+    "id": "arch-4",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What is the primary trade-off of a micro-frontend architecture?",
+    "options": [
+      "Stronger type safety across apps, at the cost of more runtime checks and tooling",
+      "Teams deploy independently, at the cost of duplication and consistency",
+      "Better runtime performance, at the cost of a bigger build pipeline",
+      "A single shared codebase, at the cost of slower team onboarding"
+    ],
+    "correctIndex": 1,
+    "explanation": "Micro-frontends mostly solve an organizational problem (many teams shipping independently). You pay with bundle duplication, cross-app communication and consistency overhead, so it rarely pays off for small teams."
+  },
+  {
+    "id": "back-4",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "Where is the safest place to keep a session token against theft via XSS?",
+    "options": [
+      "A cookie readable by JavaScript so the client can attach it to every request",
+      "A module-level variable that is cleared when the tab closes",
+      "An `HttpOnly`, `Secure`, `SameSite` cookie set by the server",
+      "`localStorage`, because it is scoped to the page's origin"
+    ],
+    "correctIndex": 2,
+    "explanation": "HttpOnly hides the cookie from scripts, so an XSS bug cannot read it. SameSite (and CSRF tokens where needed) covers the CSRF risk that cookies introduce."
+  },
+  {
+    "id": "api-4",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "Before sending your `PUT` with a JSON body to another origin, the browser sends an `OPTIONS` request. What is it?",
+    "options": [
+      "A cache validation request checking whether the data changed",
+      "A health check the browser runs before talking to the server",
+      "An automatic retry after the first request timed out silently",
+      "A CORS preflight asking if the cross-origin request is allowed"
+    ],
+    "correctIndex": 3,
+    "explanation": "Non-simple cross-origin requests (custom headers, JSON content type, PUT/DELETE) trigger a preflight. The server must answer with the right Access-Control-Allow-* headers. CORS is enforced by browsers, not by servers talking to each other."
+  },
+  {
+    "id": "react-5",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "A Context provider renders `<Ctx.Provider value={{ user, setUser }}>`. What is the performance problem?",
+    "options": [
+      "Every consumer re-renders when the provider does, even if `user` didn't change",
+      "Context cannot hold objects, so the value is converted on each render",
+      "`setUser` is recreated each render, which breaks its identity guarantee for consumers",
+      "Consumers never update, because the object reference stays the same"
+    ],
+    "correctIndex": 0,
+    "explanation": "Context consumers re-render when the value's identity changes. Memoize the value with useMemo, or split state and actions into separate contexts."
+  },
+  {
+    "id": "js-5",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What is the difference between debounce and throttle?",
+    "options": [
+      "They are the same technique, just named differently by libraries",
+      "Debounce waits until calls stop; throttle caps calls per interval",
+      "Throttle waits until calls stop; debounce caps calls per interval",
+      "Debounce is for network calls only; throttle is for DOM events"
+    ],
+    "correctIndex": 1,
+    "explanation": "Debounce suits 'after the user stops typing' (search boxes). Throttle suits continuous events where you want regular updates (scroll, resize)."
+  },
+  {
+    "id": "ts-5",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "Which statement about `type` aliases and `interface` is true?",
+    "options": [
+      "Interfaces cannot be extended, while type aliases can use `extends`",
+      "Only interfaces can be generic; type aliases cannot take parameters",
+      "Interfaces merge when redeclared; type aliases can express unions",
+      "Type aliases merge when redeclared; interfaces can express unions"
+    ],
+    "correctIndex": 2,
+    "explanation": "Both describe object shapes and can extend. Interfaces merge across declarations (useful for augmenting libraries). Type aliases can name any type, including unions and conditional types."
+  },
+  {
+    "id": "css-5",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "Which rule wins for an element matching both `#nav a` and `.menu .item .link`?",
+    "options": [
+      "`.menu .item .link`, because it has more selectors in total",
+      "`.menu .item .link`, because classes outrank element selectors",
+      "Neither wins; they tie and the later rule in the file applies",
+      "`#nav a`, because a single ID outranks any number of classes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Specificity compares (IDs, classes, elements) left to right: `#nav a` is (1,0,1) and `.menu .item .link` is (0,3,0). The ID column decides first."
+  },
+  {
+    "id": "arch-5",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "Which rendering strategy suits a mostly static marketing page that needs a fast first load and good SEO?",
+    "options": [
+      "Static generation at build time, with the pages served from a CDN",
+      "Client-side rendering only, with all content fetched after mount",
+      "Per-request server rendering with no caching layer in front of it",
+      "A single-page app that hydrates its content from an API request"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pre-rendered HTML is available immediately to users and crawlers and can be cached at the edge. SSR is for content that must be personalized or fresh per request."
+  },
+  {
+    "id": "back-5",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What is the trade-off of adding a database index?",
+    "options": [
+      "Only INSERT statements benefit from it, while SELECT queries are left unaffected",
+      "Reads on indexed columns get faster; writes slow down and storage grows",
+      "Writes get faster because rows are kept in sorted order on disk",
+      "There is no downside, since the planner ignores unused indexes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Every write must also update each index, and indexes take space. Index the columns you filter, join and sort on, not everything."
+  },
+  {
+    "id": "api-5",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "A request fails with `503 Service Unavailable`. Which retry strategy is best?",
+    "options": [
+      "Retry every second forever, including non-idempotent POST requests",
+      "Never retry, since a 503 means the request itself is invalid",
+      "Retry with exponential backoff and jitter, if idempotent or keyed",
+      "Retry immediately in a tight loop until the service recovers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Backoff reduces load on a struggling service, and jitter prevents synchronized retry storms. Blind retries of POST can create duplicates, so use idempotency keys. Also honor Retry-After when present."
+  },
+  {
+    "id": "react-6",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "What problem does `useDeferredValue` solve?",
+    "options": [
+      "It delays a state update until after the next network request resolves and its data is cached",
+      "It debounces a value by a fixed number of milliseconds that you configure",
+      "It caches a computed value so it is not recalculated between renders",
+      "It lets urgent updates render first while an expensive derived update lags behind"
+    ],
+    "correctIndex": 3,
+    "explanation": "It marks a value as lower priority: React renders with the old value first, then re-renders with the new one in an interruptible way. Unlike debounce there is no fixed timer, and the work can be abandoned if newer input arrives."
+  },
+  {
+    "id": "js-6",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What does `Object.freeze(obj)` guarantee?",
+    "options": [
+      "Own properties cannot be added, removed or reassigned, but only at the top level",
+      "Every nested object inside it becomes immutable as well, at any depth of the object graph",
+      "The object can no longer be read from or iterated after the freeze call",
+      "Only reassignment is blocked, while adding new properties still works"
+    ],
+    "correctIndex": 0,
+    "explanation": "Freeze is shallow: nested objects stay mutable unless you freeze them too. In strict mode, writing to a frozen object throws a TypeError."
+  },
+  {
+    "id": "ts-6",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does `keyof typeof obj` give you?",
+    "options": [
+      "The constructor type of the class that was used to create the object",
+      "A union of the property names of the object's inferred type",
+      "A union of the values that are stored inside the object itself",
+      "The runtime array of keys that `Object.keys(obj)` would return"
+    ],
+    "correctIndex": 1,
+    "explanation": "`typeof obj` takes the value's type; `keyof` turns that type into a union of its key literals. It is commonly used to type lookups into constant maps."
+  },
+  {
+    "id": "css-6",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "What does `box-sizing: border-box` change?",
+    "options": [
+      "The border is drawn inside the padding area and never takes up space",
+      "Content can no longer overflow the box on any of its four sides",
+      "Width and height include padding and border, not just the content area",
+      "Margins are included in the element's width and height calculations"
+    ],
+    "correctIndex": 2,
+    "explanation": "With content-box, `width: 200px` plus padding and border makes the box wider than 200px. border-box makes the declared size the final size, which is why most resets apply it globally."
+  },
+  {
+    "id": "arch-6",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What is the main reason to colocate state near where it is used?",
+    "options": [
+      "It guarantees that the state stays consistent when shared across routes",
+      "It lets the bundler remove unused state during tree-shaking of the app",
+      "It removes the need for any memoization anywhere in the application",
+      "It limits re-renders and keeps components easier to move or delete"
+    ],
+    "correctIndex": 3,
+    "explanation": "State only as high as needed means fewer components re-render when it changes and fewer hidden dependencies. Lift it only when siblings genuinely need to share it."
+  },
+  {
+    "id": "back-6",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What does the 'A' (atomicity) in ACID guarantee for a transaction?",
+    "options": [
+      "All of its operations succeed together, or none of them take effect",
+      "Concurrent transactions never see each other's uncommitted changes",
+      "Committed data survives a crash of the database server afterwards",
+      "Every transaction leaves all constraints in a valid state when it ends"
+    ],
+    "correctIndex": 0,
+    "explanation": "Atomicity is all-or-nothing. Isolation covers concurrent visibility, durability covers crashes, and consistency covers constraint validity."
+  },
+  {
+    "id": "api-6",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "What is the difference between HTTP 401 and 403?",
+    "options": [
+      "They are interchangeable, but 403 is preferred for JSON-based APIs",
+      "401 means not authenticated; 403 means authenticated but not allowed",
+      "401 means not allowed; 403 means the credentials are missing or invalid",
+      "401 is for errors on the client side; 403 is for errors on the server side"
+    ],
+    "correctIndex": 1,
+    "explanation": "401 Unauthorized really means unauthenticated (send valid credentials). 403 Forbidden means the server knows who you are and refuses anyway."
+  },
+  {
+    "id": "react-7",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "In React 19, what does the `use` API let you do?",
+    "options": [
+      "Run a side effect after render without needing a dependency array",
+      "Memoize a callback so child components can skip re-rendering",
+      "Read a promise or context during render, suspending until the promise settles",
+      "Subscribe to an external store and re-render whenever its value changes"
+    ],
+    "correctIndex": 2,
+    "explanation": "`use(promise)` suspends the component until the promise resolves, and `use(Context)` reads context. Unlike hooks, it can be called conditionally and inside loops."
+  },
+  {
+    "id": "js-7",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What does `console.log(0.1 + 0.2 === 0.3)` print?",
+    "options": [
+      "true, because JavaScript rounds arithmetic results to 15 significant digits first",
+      "true, because both operands are converted to integers before the comparison takes place",
+      "It throws a TypeError, since fractional numbers cannot be compared strictly",
+      "false, because 0.1 and 0.2 cannot be represented exactly in binary floating point"
+    ],
+    "correctIndex": 3,
+    "explanation": "0.1 + 0.2 is 0.30000000000000004 in IEEE 754 doubles. Compare with a tolerance (Math.abs(a - b) < Number.EPSILON) or work in integer units such as cents."
+  },
+  {
+    "id": "ts-7",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What is a conditional type?",
+    "options": [
+      "A type that picks one of two results using a `T extends U ? X : Y` check",
+      "A type that only exists when a particular compiler flag has been enabled",
+      "A union type that narrows itself automatically after an `if` statement runs at runtime",
+      "An optional property whose type depends on the runtime input it receives"
+    ],
+    "correctIndex": 0,
+    "explanation": "Conditional types are evaluated by the compiler. They are the basis of utilities like `ReturnType`, `Exclude` and `Awaited`, and distribute over unions when T is a naked type parameter."
+  },
+  {
+    "id": "css-7",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "What is the difference between `em` and `rem`?",
+    "options": [
+      "They are the same unit, except that `rem` ignores the user's font settings",
+      "`em` is relative to the element's own font size; `rem` to the root element's",
+      "`rem` is relative to the parent's font size; `em` is relative to the root's",
+      "`em` is relative to the viewport width; `rem` is relative to the parent's size"
+    ],
+    "correctIndex": 1,
+    "explanation": "`rem` gives predictable scaling from the root and respects user font-size preferences. `em` compounds through nesting, which is useful for components that scale with their own font size."
+  },
+  {
+    "id": "arch-7",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What is hydration?",
+    "options": [
+      "Replacing the server's HTML with a freshly rendered client-side tree, discarding the old DOM",
+      "Streaming the HTML to the browser in chunks as each section is ready",
+      "Attaching event handlers and state to server-rendered HTML in the browser",
+      "Fetching data on the server so the page can be rendered as static HTML"
+    ],
+    "correctIndex": 2,
+    "explanation": "The server sends HTML for a fast first paint, then client JS 'hydrates' it by reusing the existing DOM and wiring up interactivity. Mismatches between server and client output cause hydration errors."
+  },
+  {
+    "id": "back-7",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What is the difference between authentication and authorization?",
+    "options": [
+      "Authorization verifies who you are; authentication decides what you may do",
+      "Authentication applies to people, while authorization applies only to services",
+      "They are the same step, and both happen once at the end of the login flow",
+      "Authentication verifies who you are; authorization decides what you may do"
+    ],
+    "correctIndex": 3,
+    "explanation": "AuthN proves identity (password, passkey, token). AuthZ checks permissions for each action, so it must be enforced on every request on the server."
+  },
+  {
+    "id": "api-7",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "What does an idempotency key let a client do safely?",
+    "options": [
+      "Retry a POST without creating the same resource or charge twice",
+      "Cache a POST response so that repeated calls skip the server altogether",
+      "Authenticate a POST request without sending credentials on every call",
+      "Combine several POST bodies into one HTTP request to save round trips"
+    ],
+    "correctIndex": 0,
+    "explanation": "The client sends a unique key with the request. The server stores the first result under that key and returns it for repeats, which makes network retries safe for payments and orders."
+  },
+  {
+    "id": "react-8",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "When is `useLayoutEffect` preferable to `useEffect`?",
+    "options": [
+      "When the effect needs to run before the component's state is updated",
+      "When you must measure or mutate the DOM before the browser paints",
+      "When the effect should also run on the server during streaming renders",
+      "When the effect has no dependencies and should only run a single time"
+    ],
+    "correctIndex": 1,
+    "explanation": "useLayoutEffect runs synchronously after DOM mutations but before paint, so you can read layout and re-render without a visible flicker. It blocks painting, so use it sparingly."
+  },
+  {
+    "id": "js-8",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What does `[10, 9, 1].sort()` return?",
+    "options": [
+      "[10, 9, 1], because without a comparator it leaves the array unchanged",
+      "[10, 9, 1], because the default order is descending for numbers",
+      "[1, 10, 9], because items are compared as strings by default",
+      "[1, 9, 10], because numbers are compared numerically by default"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without a comparator, sort converts elements to strings and compares UTF-16 code units, so '10' < '9'. Use `sort((a, b) => a - b)` for numbers."
+  },
+  {
+    "id": "ts-8",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does `Awaited<Promise<string>>` resolve to?",
+    "options": [
+      "`Promise<string>`, unchanged, because it is already a promise",
+      "`unknown`, since asynchronous results cannot be typed statically",
+      "`string | undefined`, to account for the promise being rejected",
+      "`string`, the type the promise eventually resolves to"
+    ],
+    "correctIndex": 3,
+    "explanation": "Awaited recursively unwraps promise-like types, mirroring what `await` does. Rejections are not represented in the type system."
+  },
+  {
+    "id": "css-8",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "What does `position: sticky` need in order to work?",
+    "options": [
+      "A scrolling ancestor and a threshold such as `top: 0` set on the element",
+      "A fixed height on the parent element and `overflow: hidden` set on the body element",
+      "A `z-index` above zero and `display: block` set on the element itself",
+      "A `transform` on an ancestor so that the element gets its own layer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sticky positions the element relative to its nearest scrolling ancestor once the offset threshold is crossed. An ancestor with overflow other than visible can silently break it."
+  },
+  {
+    "id": "arch-8",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "How should a shared design system handle breaking changes for its consumers?",
+    "options": [
+      "Keep the API undocumented so that teams cannot depend on its details",
+      "Use semantic versioning with deprecation periods and codemods for migrations",
+      "Ship every change on the latest tag so that all of the apps update at the same time",
+      "Copy components into each app so they never need to be updated by anyone"
+    ],
+    "correctIndex": 1,
+    "explanation": "Consumers need predictable upgrades: versioned releases, deprecation warnings before removals, and codemods that automate the migration. Without them adoption stalls."
+  },
+  {
+    "id": "back-8",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What is the main benefit of putting a message queue between two services?",
+    "options": [
+      "It removes the need for retries or for idempotent message handlers",
+      "It lets both services safely share a single underlying database",
+      "It decouples producers from consumers and absorbs bursts of traffic",
+      "It guarantees messages arrive instantly and are processed exactly once"
+    ],
+    "correctIndex": 2,
+    "explanation": "A queue buffers work so a slow or down consumer doesn't fail the producer. Delivery is usually at-least-once, so consumers must be idempotent."
+  },
+  {
+    "id": "api-8",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "What do `ETag` and `If-None-Match` let a client do?",
+    "options": [
+      "Authenticate a request without having to send credentials again with every single call",
+      "Compress the response body when the client says it supports compression",
+      "Tell shared caches how long a response may be stored before expiring",
+      "Make conditional requests: the server answers 304 if the resource is unchanged"
+    ],
+    "correctIndex": 3,
+    "explanation": "The server returns a validator (ETag). The client revalidates with `If-None-Match`, and a 304 Not Modified saves transferring the body."
+  },
+  {
+    "id": "react-9",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "A component's root element changes from `<div>` to `<section>` between renders. What does reconciliation do?",
+    "options": [
+      "It unmounts the old subtree, destroying its state, and mounts a new one",
+      "It patches the tag name in place and keeps the state of all of the children below it",
+      "It keeps the same DOM node and only resets the props passed to it",
+      "It defers the change until the next transition has finished rendering"
+    ],
+    "correctIndex": 0,
+    "explanation": "React compares element types at the same position. A different type means a different tree: the old subtree is torn down (state lost) and a new one is created."
+  },
+  {
+    "id": "js-9",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "How does a `Map` differ from a plain object used as a dictionary?",
+    "options": [
+      "Map entries are garbage collected as soon as their key is no longer referenced",
+      "Map keeps insertion order, accepts any key type and has no inherited keys",
+      "Map only accepts string keys, but looks them up faster than plain objects",
+      "Objects keep insertion order for every key type, while a Map does not"
+    ],
+    "correctIndex": 1,
+    "explanation": "Map accepts objects and other non-string keys, preserves insertion order, has a size property and no prototype keys like `toString`. Weak collection behaviour belongs to WeakMap."
+  },
+  {
+    "id": "ts-9",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does declaring a parameter as `readonly string[]` prevent?",
+    "options": [
+      "Storing anything other than strings in it, including at runtime",
+      "Copying the array, since it becomes a reference type that cannot be cloned",
+      "Calling mutating methods like `push`, or assigning to elements, through that reference",
+      "Reassigning the variable that holds the array to point at a different array somewhere else in the code"
+    ],
+    "correctIndex": 2,
+    "explanation": "readonly arrays drop mutating methods from the type. It's compile-time only, and a mutable array can still be passed to it. It helps APIs promise they won't modify their input."
+  },
+  {
+    "id": "css-9",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "What does `:where()` do to the specificity of a selector?",
+    "options": [
+      "It takes the specificity of the most specific selector in its list",
+      "It doubles the specificity of the selector that surrounds it",
+      "It contributes exactly one class worth of specificity every time",
+      "Its selector list contributes zero specificity"
+    ],
+    "correctIndex": 3,
+    "explanation": "`:where()` matches like `:is()` but always has zero specificity, which makes it ideal for easy-to-override defaults in resets and libraries."
+  },
+  {
+    "id": "arch-9",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What does a Content Security Policy (CSP) primarily defend against?",
+    "options": [
+      "Injected scripts and other untrusted resources loading in the page",
+      "Cross-site request forgery against sessions that are based on cookies",
+      "Brute-force attempts against the login form of the application",
+      "Man-in-the-middle attacks on the connection between browser and server"
+    ],
+    "correctIndex": 0,
+    "explanation": "CSP restricts where scripts, styles and other resources may load from, limiting the damage of XSS. CSRF needs SameSite cookies or tokens, and TLS covers the connection."
+  },
+  {
+    "id": "back-9",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What does scaling a web tier horizontally require of the servers?",
+    "options": [
+      "They should pin each user to one instance for all of their requests",
+      "They should be stateless, with sessions and uploads kept in shared storage",
+      "They should share memory so that each can read the caches of the others",
+      "They should run on the same machine to avoid any network latency"
+    ],
+    "correctIndex": 1,
+    "explanation": "If any instance can serve any request, you can add or remove instances freely behind a load balancer. Local state (in-memory sessions, local files) breaks that."
+  },
+  {
+    "id": "api-9",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "What is the best way to version an API without breaking existing clients?",
+    "options": [
+      "Cut a new version for every endpoint on every release, even for additive changes",
+      "Keep a single version and drop fields once their usage looks low enough",
+      "Add fields compatibly, and introduce a new version only for breaking changes",
+      "Change response shapes in place and notify the clients by email beforehand"
+    ],
+    "correctIndex": 2,
+    "explanation": "Additive changes (new optional fields, new endpoints) do not break well-behaved clients. Reserve a new version for removals and semantic changes, and give a deprecation window."
+  },
+  {
+    "id": "react-10",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "How does a React Server Component differ from a Client Component?",
+    "options": [
+      "It renders on the server and then hydrates in the browser with its own handlers",
+      "It re-renders on the server every time any state inside the component changes, then streams the result back",
+      "It runs inside a web worker so it can never touch the DOM or browser APIs",
+      "It renders only on the server, ships no JS of its own, and cannot use state or effects"
+    ],
+    "correctIndex": 3,
+    "explanation": "Server Components run ahead of time or per request, send their output (not their code) to the client, and have no state, effects or event handlers. Interactivity lives in Client Components marked with 'use client'."
+  },
+  {
+    "id": "js-10",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What does an `async` function always return?",
+    "options": [
+      "A promise, even when the function body returns a plain value",
+      "The returned value itself, wrapped in a promise only when `await` is used",
+      "A promise, but only when the body contains at least one `await` expression",
+      "A generator object that each `await` advances by one step at a time"
+    ],
+    "correctIndex": 0,
+    "explanation": "The return value is wrapped in Promise.resolve, and a thrown error becomes a rejection. That holds with or without await."
+  },
+  {
+    "id": "ts-10",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "When is a generic function better than accepting a union of types?",
+    "options": [
+      "When the concrete type has to be picked at runtime by a flag argument",
+      "When the return type depends on the specific type that the caller passes in",
+      "When the function needs to accept more than one parameter in total",
+      "When you want the compiler to skip type checking inside the function body entirely"
+    ],
+    "correctIndex": 1,
+    "explanation": "A generic relates input and output types (`first<T>(xs: T[]): T`). A union loses that link and forces callers to narrow the result."
+  },
+  {
+    "id": "css-10",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "What can CSS custom properties do that preprocessor variables (Sass) cannot?",
+    "options": [
+      "Hold only colors and lengths, which makes them cheaper for the browser to parse",
+      "Be shared across stylesheets without needing any `:root` declaration",
+      "Change at runtime, cascade and inherit, and respond to media queries",
+      "Be compiled away so that no variable lookup happens in the browser at all"
+    ],
+    "correctIndex": 2,
+    "explanation": "Custom properties are live values in the cascade: JavaScript can set them, a theme class can override them, and they inherit. Sass variables are resolved at build time."
+  },
+  {
+    "id": "arch-10",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What do build caches in a monorepo tool such as Turborepo or Nx mainly give you?",
+    "options": [
+      "A single deployable artifact that contains every package in the repository",
+      "Automatic version bumps for every package on each commit to the main branch",
+      "Isolation so that teams are unable to import each other's source files",
+      "Unchanged packages are skipped, so builds and tests only redo what is affected"
+    ],
+    "correctIndex": 3,
+    "explanation": "Task graphs plus content hashing mean a package whose inputs did not change is restored from cache, which keeps CI fast as the repo grows. Isolation needs separate lint rules or boundaries."
+  },
+  {
+    "id": "back-10",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What is a database connection pool for?",
+    "options": [
+      "Reusing a limited set of open connections instead of opening one per request",
+      "Replicating reads across several database servers automatically",
+      "Caching query results in memory so identical queries can skip the database entirely",
+      "Splitting one large query across several connections to run in parallel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Opening a connection is expensive and databases cap concurrent connections. A pool keeps a bounded set open and lends them out. Too many app instances times pool size can still exhaust the limit."
+  },
+  {
+    "id": "api-10",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "In REST, what does HATEOAS refer to?",
+    "options": [
+      "Servers must not keep any session state between two separate requests",
+      "Responses include links telling the client which actions it can take next",
+      "Requests carry a signed token that proves who the calling client is",
+      "Resources are always addressed with nouns rather than action verbs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hypermedia as the engine of application state: clients follow links in responses rather than hard-coding URLs. The other options describe different REST constraints."
+  },
+  {
+    "id": "react-11",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "What is a stale closure in a `useEffect` callback?",
+    "options": [
+      "A function reference that changes identity on every single render of the component, defeating memoization of its children",
+      "An effect that runs twice in development because of Strict Mode double invocation",
+      "A callback that captured an earlier render's values because they were left out of the dependencies",
+      "A callback that keeps running after the component that created it has unmounted"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each render creates new closures. If an effect omits a value from its dependency array, it keeps reading the value from the render where it was created. The exhaustive-deps lint rule catches this."
+  },
+  {
+    "id": "js-11",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What is event delegation?",
+    "options": [
+      "Passing event handler functions down to child components through their props",
+      "Cancelling an event so that no ancestor element ever receives it at all",
+      "Queueing events so they fire after the current microtask queue has drained",
+      "Attaching one listener to a parent and handling child events as they bubble up"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because most events bubble, a single listener on a container can handle events for many children (including ones added later) by checking `event.target`."
+  },
+  {
+    "id": "ts-11",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does `as const` do on an object literal?",
+    "options": [
+      "Infers the narrowest literal types and makes every property readonly",
+      "Freezes the object at runtime so its properties cannot be changed",
+      "Converts the object into a class instance whose shape stays constant at runtime",
+      "Widens each property to the general primitive type of its value"
+    ],
+    "correctIndex": 0,
+    "explanation": "`as const` is compile-time only. `{ mode: 'dark' } as const` has type `{ readonly mode: 'dark' }`, and it is the usual way to derive union types from constant arrays."
+  },
+  {
+    "id": "css-11",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "What does `@container` enable?",
+    "options": [
+      "Grouping selectors together so that they share one specificity value",
+      "Styles based on the size of a parent container instead of the viewport",
+      "Scoping a block of styles to a single component's shadow tree",
+      "Loading stylesheets lazily once an element scrolls into the viewport"
+    ],
+    "correctIndex": 1,
+    "explanation": "Container queries let a component adapt to the space it is given, wherever it is placed, which suits reusable components better than viewport media queries."
+  },
+  {
+    "id": "arch-11",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What is the main trade-off of optimistic UI updates?",
+    "options": [
+      "Updates are guaranteed to stay consistent, at the cost of slower responses",
+      "Offline use works, but only for read operations and not for writes",
+      "The UI feels instant, but you must roll back when the server rejects the change",
+      "The server does less work, but the client has to validate every field twice before it sends"
+    ],
+    "correctIndex": 2,
+    "explanation": "You show the expected result immediately and reconcile later. Be prepared for failure paths: revert the UI, show an error, and handle conflicts."
+  },
+  {
+    "id": "back-11",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What does 'eventual consistency' mean?",
+    "options": [
+      "Reads always return the latest write as soon as the transaction commits",
+      "Writes are queued and applied only once the client reconnects again",
+      "Data is only consistent within a single table at any given time",
+      "Replicas may briefly disagree, but converge if no new writes arrive"
+    ],
+    "correctIndex": 3,
+    "explanation": "In replicated or distributed stores, a read right after a write may hit a replica that hasn't caught up. Design the UI for it (read-your-writes, optimistic updates) when it matters."
+  },
+  {
+    "id": "api-11",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "What do webhooks solve compared to polling?",
+    "options": [
+      "The server pushes events when they happen, avoiding wasteful repeated requests",
+      "Responses are guaranteed to arrive in order and to be delivered exactly once, even on retries",
+      "Clients receive updates over a persistent two-way connection to the server",
+      "Requests are authenticated without needing any shared secret between parties"
+    ],
+    "correctIndex": 0,
+    "explanation": "A webhook is an HTTP callback the provider sends to your endpoint on events. Receivers still need signature verification, retries handling and idempotency."
+  },
+  {
+    "id": "react-12",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "What does `startTransition` do?",
+    "options": [
+      "Runs the update inside a Web Worker to free up the main thread for input",
+      "Marks updates as non-urgent so React can interrupt them for urgent input",
+      "Animates the DOM change between the previous and the next state of the UI",
+      "Batches several updates into one synchronous render pass before painting"
+    ],
+    "correctIndex": 1,
+    "explanation": "Updates inside a transition are low priority: typing or clicking can interrupt them, and the old UI stays visible until the new one is ready. It does not move work off the main thread."
+  },
+  {
+    "id": "js-12",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What can a `WeakMap` do that a `Map` cannot?",
+    "options": [
+      "Iterate its entries in the same order in which they were inserted",
+      "Store clones of its values so that later mutation cannot leak out of it",
+      "Hold its keys weakly, so unreferenced objects can still be garbage collected",
+      "Accept primitive values such as strings and numbers as keys without having to wrap them"
+    ],
+    "correctIndex": 2,
+    "explanation": "WeakMap keys must be objects and do not prevent collection, which makes it ideal for attaching private metadata to objects without leaks. As a trade-off it cannot be iterated or sized."
+  },
+  {
+    "id": "ts-12",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does the `infer` keyword do?",
+    "options": [
+      "Asks the compiler to guess a type from how the value is used at runtime",
+      "Removes explicit annotations from the surrounding function declaration",
+      "Marks a generic parameter as optional so the caller need not supply it",
+      "Captures a type from inside a conditional type so it can be reused in the result"
+    ],
+    "correctIndex": 3,
+    "explanation": "`T extends Promise<infer U> ? U : T` extracts the inner type. It only works in the `extends` clause of a conditional type."
+  },
+  {
+    "id": "css-12",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "Which technique best avoids layout shift for images that load late?",
+    "options": [
+      "Reserve space up front with `aspect-ratio` or width and height attributes",
+      "Apply `object-fit: cover` so the image always fills its container, whatever its source size",
+      "Use `display: none` until the image's load event has fired",
+      "Add `will-change: transform` so the layer is prepared in advance"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without reserved space the browser doesn't know the image's size until it loads, so content jumps (hurting CLS). Intrinsic dimensions or aspect-ratio let layout be computed up front."
+  },
+  {
+    "id": "arch-12",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "When is a BFF (backend for frontend) a good idea?",
+    "options": [
+      "When you want to remove authentication from each of the downstream services",
+      "When one client needs data shaped and aggregated from several services",
+      "When you want to replace the database with a faster cache for that client",
+      "When you want to move all rendering logic from the browser onto a server"
+    ],
+    "correctIndex": 1,
+    "explanation": "A BFF is a thin server owned by the front-end team that tailors APIs to one client, hides internal services and reduces round trips. It adds a layer to maintain."
+  },
+  {
+    "id": "back-12",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "Why hash passwords with bcrypt or argon2 instead of a fast hash such as SHA-256?",
+    "options": [
+      "They produce shorter hashes that are cheaper to store and to index",
+      "They are standardized by browsers for use in login forms and password managers",
+      "They are deliberately slow and salted, which makes brute forcing expensive",
+      "They are reversible, so support staff can recover forgotten passwords for users"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fast hashes let attackers test billions of guesses per second. Password hashes add a per-user salt and a tunable cost factor, so each guess is costly."
+  },
+  {
+    "id": "api-12",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "What does the `Retry-After` header on a 429 response tell the client?",
+    "options": [
+      "Which alternative endpoint should be called instead of this one",
+      "How many requests remain available in the current time window",
+      "When the server is going to rotate its API keys next",
+      "How long to wait before sending another request"
+    ],
+    "correctIndex": 3,
+    "explanation": "Retry-After gives a delay in seconds or a date. Clients should honor it (plus jitter) instead of retrying immediately."
+  },
+  {
+    "id": "react-13",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "When should you reach for `useReducer` instead of `useState`?",
+    "options": [
+      "When next state follows several related values or non-trivial transitions",
+      "When you want the state to persist across page reloads without having to write any extra code",
+      "When the state has to be shared between sibling components without props",
+      "When updates should be applied asynchronously rather than being batched"
+    ],
+    "correctIndex": 0,
+    "explanation": "A reducer centralizes transition logic in one pure function, which is easier to test and reason about when many actions touch related fields. It does not persist or share state by itself."
+  },
+  {
+    "id": "js-13",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "Which statement about `let` and the temporal dead zone is true?",
+    "options": [
+      "The dead zone only applies inside loops and does not exist in function scope",
+      "Reading a `let` variable before its declaration line throws a ReferenceError",
+      "`let` variables are hoisted and initialised to `undefined`, just like `var` ones",
+      "`const` objects are frozen, so their properties can never be changed afterwards"
+    ],
+    "correctIndex": 1,
+    "explanation": "let and const are hoisted but uninitialised until their declaration runs. The span before that is the temporal dead zone. `const` prevents reassignment, not mutation."
+  },
+  {
+    "id": "ts-13",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What is a type predicate such as `value is User`?",
+    "options": [
+      "A decorator that validates the argument before the function body is executed",
+      "A generic constraint that forces the argument type to extend `User`",
+      "A return type telling the compiler the value is a `User` whenever the function returns true",
+      "A runtime check that is generated automatically from the `User` type"
+    ],
+    "correctIndex": 2,
+    "explanation": "A predicate is a promise you make, not something the compiler verifies. If your check is wrong, the narrowing is wrong. That makes it a place to be careful with parsed external data."
+  },
+  {
+    "id": "css-13",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "Why can animating `top` or `left` perform worse than animating `transform`?",
+    "options": [
+      "Transforms use the GPU for text, while `top` forces CPU rasterization of text",
+      "`top` and `left` cannot be eased, so the browser has to drop frames",
+      "Browsers cap animated layout properties at 30 frames per second",
+      "Layout properties trigger reflow, while transforms can run on the compositor"
+    ],
+    "correctIndex": 3,
+    "explanation": "Changing `top` forces layout and paint every frame. Transform and opacity changes can often be handled by the compositor without touching layout, so they stay smooth."
+  },
+  {
+    "id": "arch-13",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What is the best way to handle errors that are thrown while rendering a React tree?",
+    "options": [
+      "Error boundaries around parts of the UI, with a fallback and error reporting",
+      "A try/catch wrapped around the root render call in the entry file",
+      "A global `window.onerror` handler that re-renders the whole page afterwards",
+      "Wrapping the body of every component in its own try/catch statement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Error boundaries catch errors during rendering and lifecycle phases in their subtree and show a fallback instead of unmounting the app. They do not catch event handler or async errors."
+  },
+  {
+    "id": "back-13",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What does a reverse proxy such as Nginx commonly do?",
+    "options": [
+      "Replicates the database so that reads can be spread across many servers",
+      "Terminates TLS, routes requests to backends, and can cache or compress responses",
+      "Hides the client's IP address from the websites that the client visits, like a VPN service would",
+      "Runs the application's code in a separate sandbox for every single request"
+    ],
+    "correctIndex": 1,
+    "explanation": "A reverse proxy sits in front of your servers: TLS termination, load balancing, static file serving, compression, caching and basic rate limiting. A forward proxy is the one that hides clients."
+  },
+  {
+    "id": "api-13",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "Why would you set `Cache-Control: no-store` on an API response?",
+    "options": [
+      "To keep the response in memory only and never write it to disk",
+      "To allow CDNs to cache the response but not the user's own browser",
+      "To stop browsers and shared caches from keeping sensitive responses at all",
+      "To make the browser revalidate with the server each time it uses the response"
+    ],
+    "correctIndex": 2,
+    "explanation": "no-store forbids any cache from storing the response. `no-cache` still allows storing but requires revalidation, and `private` limits caching to the user's browser."
+  },
+  {
+    "id": "react-14",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "What is the main benefit of `<Suspense>` combined with `React.lazy`?",
+    "options": [
+      "The lazy chunk is preloaded before the first render of the page has finished",
+      "Errors raised while loading the component are caught and retried automatically",
+      "Components inside the boundary are rendered on the server only and never hydrated",
+      "A fallback shows while code or data loads, without blocking the rest of the UI"
+    ],
+    "correctIndex": 3,
+    "explanation": "Suspense declaratively handles 'not ready yet' states. Errors still need an error boundary, and nothing is preloaded unless you do it explicitly."
+  },
+  {
+    "id": "js-14",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What is a closure?",
+    "options": [
+      "A function bundled with references to the variables of its surrounding scope",
+      "A function that cannot be called a second time after it has returned once to its caller",
+      "An object that hides its properties so that outside code cannot access them",
+      "A block of code that is executed immediately after the place it is declared"
+    ],
+    "correctIndex": 0,
+    "explanation": "A closure keeps access to the lexical scope where the function was created, even after that scope has finished. It powers factories, callbacks and React hooks."
+  },
+  {
+    "id": "ts-14",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does enabling `strictNullChecks` change?",
+    "options": [
+      "Only function parameters are checked for null, while variables are not",
+      "`null` and `undefined` are no longer assignable to every type",
+      "Optional chaining becomes mandatory wherever a value might be null",
+      "Runtime null checks are inserted into the compiled JavaScript output"
+    ],
+    "correctIndex": 1,
+    "explanation": "With it on, `string` excludes null and undefined, so you must model absence explicitly (`string | null`). It is part of `strict` and removes a large class of runtime errors."
+  },
+  {
+    "id": "css-14",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "What does `width: min(100%, 600px)` do?",
+    "options": [
+      "Falls back to 600px only when percentages are not supported",
+      "Applies 100% on desktop screens and 600px on smaller screens",
+      "Uses whichever value is smaller, capping the width at 600px",
+      "Uses whichever value is larger, so the width is at least 600px"
+    ],
+    "correctIndex": 2,
+    "explanation": "`min()` returns the smallest of its arguments at computation time, so it's a one-line responsive max-width. `max()` and `clamp()` work similarly."
+  },
+  {
+    "id": "arch-14",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "Why use feature flags when shipping large changes?",
+    "options": [
+      "They let the compiler remove unused features from the production bundle at build time, shrinking it",
+      "They replace automated testing for changes that are risky in production",
+      "They keep configuration secrets out of the client-side bundle",
+      "They decouple deployment from release, allowing gradual rollout and fast rollback"
+    ],
+    "correctIndex": 3,
+    "explanation": "Code can be deployed dark, enabled for a small cohort, measured, and turned off without a redeploy. Remove stale flags to avoid a combinatorial mess."
+  },
+  {
+    "id": "back-14",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What is rate limiting primarily protecting against?",
+    "options": [
+      "One client overwhelming the service, whether through abuse or a buggy retry loop",
+      "Data being modified by two different clients at the very same moment, causing lost updates",
+      "Responses being cached for longer than their stated lifetime allows",
+      "Requests arriving from origins other than the ones that are allowed"
+    ],
+    "correctIndex": 0,
+    "explanation": "Limits keep one noisy caller from degrading everyone else, and slow down credential stuffing and scraping. Use 429 with Retry-After so well-behaved clients can back off."
+  },
+  {
+    "id": "api-14",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "How should an API report validation errors for a request body?",
+    "options": [
+      "With 404 on the field's path to show that the value is missing",
+      "With 400 or 422 and a structured body that names each invalid field",
+      "With 200 and an `error` string so that clients can always parse JSON",
+      "With 500 and a stack trace so developers can quickly find the cause"
+    ],
+    "correctIndex": 1,
+    "explanation": "A 4xx status signals a client error, and a machine-readable list (field, code, message) lets clients highlight the right inputs. Never leak stack traces."
+  },
+  {
+    "id": "react-15",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "A controlled search input lags while typing because a huge list re-filters on each keystroke. What is the most targeted fix?",
+    "options": [
+      "Wrap the input in `React.memo` so that it never re-renders at all",
+      "Move the input state into a context provider placed at the app root",
+      "Defer the expensive filtered render with a transition or a deferred value",
+      "Make the input uncontrolled and read its value only once, when the surrounding form is submitted"
+    ],
+    "correctIndex": 2,
+    "explanation": "Keep the input urgent and make the heavy list render low priority with useDeferredValue or startTransition. Memoizing the input would not help, and a root context would re-render even more."
+  },
+  {
+    "id": "js-15",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "You `await` a fetch inside a `for` loop over 100 URLs. How do the requests run?",
+    "options": [
+      "All 100 requests are started together and awaited in the order of the loop",
+      "The loop skips awaiting any request whose response is already available",
+      "In parallel, so the total time is roughly that of the slowest single request",
+      "One after another, so the total time is roughly the sum of every request"
+    ],
+    "correctIndex": 3,
+    "explanation": "Await pauses the loop body until each promise settles, which serialises the requests. To run them concurrently, start them all first and use Promise.all (mind rate limits)."
+  },
+  {
+    "id": "ts-15",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "How does `Pick<T, K>` differ from `Omit<T, K>`?",
+    "options": [
+      "Pick keeps only the listed keys; Omit keeps everything except them",
+      "Pick removes the listed keys; Omit keeps only the listed keys",
+      "Pick works on union types while Omit only works on plain object types and interfaces",
+      "They are aliases that differ only in how their errors are reported"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pick<T, 'a' | 'b'> builds a type with just a and b. Omit<T, 'a'> builds a type with everything but a."
+  },
+  {
+    "id": "css-15",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "What does `display: contents` do?",
+    "options": [
+      "Forces the element to behave as a block that has no margins applied",
+      "Removes the element's own box while its children still render in its place",
+      "Hides the element and its children without removing them from the DOM",
+      "Makes the element's box size itself to fit its content and nothing more than that content"
+    ],
+    "correctIndex": 1,
+    "explanation": "The element generates no box, so its children participate in the parent's layout (e.g. as grid or flex items). Accessibility support has had quirks, so test it on semantic elements."
+  },
+  {
+    "id": "arch-15",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What does an 'islands architecture' do?",
+    "options": [
+      "Renders each route inside an isolated iframe to improve its security",
+      "Hydrates every component lazily as soon as it is scrolled into view",
+      "Ships mostly static HTML and hydrates only the interactive parts of the page",
+      "Splits the application into pieces that are deployed independently by each of the teams involved"
+    ],
+    "correctIndex": 2,
+    "explanation": "Most of a page (articles, marketing content) needs no JS. Islands (Astro, for example) hydrate only the interactive widgets, cutting the JavaScript shipped."
+  },
+  {
+    "id": "back-15",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What is a race condition?",
+    "options": [
+      "A request that takes longer than the timeout that was configured for it",
+      "Two servers returning different responses to the very same request",
+      "A loop that never ends because its exit condition is never satisfied",
+      "Behavior that depends on the unpredictable timing of concurrent operations"
+    ],
+    "correctIndex": 3,
+    "explanation": "When two operations touch shared state and the outcome depends on ordering, results vary run to run. Fixes include locks, transactions, atomic operations and idempotent design."
+  },
+  {
+    "id": "api-15",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "What is the main advantage of WebSockets or Server-Sent Events over polling?",
+    "options": [
+      "The server can push updates as they happen over an already open connection",
+      "Responses are cached automatically by browsers and by CDNs on the way",
+      "Each message is individually authenticated and encrypted end to end",
+      "They work through every corporate proxy without any extra configuration"
+    ],
+    "correctIndex": 0,
+    "explanation": "Push avoids repeated request overhead and delivers updates with low latency. Costs: long-lived connections to scale, reconnect logic, and proxy quirks. SSE is simpler when you only need server-to-client."
+  },
+  {
+    "id": "react-16",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "Why does React require render functions and `useMemo` / `useReducer` callbacks to be pure?",
+    "options": [
+      "React may call them more than once or discard results during concurrent rendering",
+      "Impure render functions cannot read props or access component-scoped constants",
+      "React serializes pure render outputs across threads to avoid main-thread blocking",
+      "Pure functions automatically cache return values in a global fiber lookup table"
+    ],
+    "correctIndex": 0,
+    "explanation": "React can re-invoke render or memo/reducer pure functions to prepare work, interrupt renders, or verify purity in Strict Mode, so mutating external state or DOM during render causes subtle bugs."
+  },
+  {
+    "id": "js-16",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "When an `async` function throws inside a `try` block that has a `finally` block containing a `return 'done'`, what happens?",
+    "options": [
+      "The thrown error is rethrown after the `finally` block finishes executing",
+      "The `finally` return value overrides the throw and resolves with `'done'`",
+      "The promise rejects with an `AggregateError` holding both values",
+      "The `finally` return is ignored because `try/catch` blocks override it"
+    ],
+    "correctIndex": 1,
+    "explanation": "A `return` inside `finally` completes the routine normally with that value, swallowing an uncaught exception from `try` or `catch`—a classic source of hidden errors."
+  },
+  {
+    "id": "ts-16",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does `Parameters<typeof fn>` produce when `fn` is an overloaded function?",
+    "options": [
+      "A union of tuple types representing every overload signature in order",
+      "A tuple containing only the parameters of the first overload signature",
+      "The parameter tuple of the last (most general) overload signature",
+      "A compile error unless the function has a single non-overloaded signature"
+    ],
+    "correctIndex": 2,
+    "explanation": "In TypeScript's standard library, `Parameters<T>` extracts the parameter tuple from the final overload signature, which is why overloaded helpers sometimes lose narrower signature info."
+  },
+  {
+    "id": "css-16",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "Why does `transform: translateZ(0)` or `will-change: transform` sometimes look blurry on text or scaled elements?",
+    "options": [
+      "It forces subpixel antialiasing off across the entire document root",
+      "It prevents child elements from inheriting `font-size` and `line-height`",
+      "It disables browser hardware acceleration for all descendant layers",
+      "It rasterizes at a fixed scale and can blur when zoomed or transformed"
+    ],
+    "correctIndex": 3,
+    "explanation": "Promoting an element to its own compositor layer can cache a bitmap at a specific scale or pixel alignment, causing blurriness during scale changes or on certain displays; reserve `will-change` for active animations."
+  },
+  {
+    "id": "arch-16",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "When rolling out a high-risk UI or architecture change across teams, what practice best protects user metrics and team velocity?",
+    "options": [
+      "Define clear rollback criteria, guardrail metrics, and progressive cohort ramp-ups",
+      "Freeze all unrelated feature branches for two weeks until the cutover has fully finished",
+      "Skip staging environments and rely on canary traffic to surface all defects",
+      "Bundle the legacy and new implementations together until all clients upgrade"
+    ],
+    "correctIndex": 0,
+    "explanation": "Senior and EM-level rollouts pair progressive exposure and feature flags with explicit abort thresholds and guardrail KPIs (errors, latency, conversion) so teams can act fast without guesswork."
+  },
+  {
+    "id": "back-16",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "Why do distributed systems use the Outbox pattern when updating a database and publishing an event?",
+    "options": [
+      "To allow consumers to roll back producer database transactions on failure",
+      "To guarantee atomic persistence and event emission without two-phase commit",
+      "To bypass message broker retention limits by storing events in object storage",
+      "To eliminate duplicate event delivery across horizontally scaled consumers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Writing the domain change and an outbox row in the same local ACID transaction avoids dual-write drift; a relay publishes outbox rows asynchronously (consumers still handle at-least-once delivery)."
+  },
+  {
+    "id": "react-17",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "When a custom hook returns an object `{ value, reset }` used in a child's `useEffect` dependency array, what happens if `reset` isn't memoized?",
+    "options": [
+      "The hook throws a hook-order error because object literals change shape",
+      "The child component unmounts and remounts whenever `value` updates",
+      "React freezes the returned object and blocks property reassignment",
+      "The effect re-runs on every parent render due to a new `reset` reference"
+    ],
+    "correctIndex": 3,
+    "explanation": "A fresh function created inside the hook each render has a new identity, triggering effects that list it as a dependency unless stabilized with `useCallback` (or passed via a ref/event pattern)."
+  },
+  {
+    "id": "js-17",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What does `Object.create(null)` produce compared to `{}`?",
+    "options": [
+      "An object with no prototype, so `toString` and `hasOwnProperty` are not available",
+      "A frozen singleton object whose properties cannot be enumerated or deleted",
+      "An object whose prototype is `Object.prototype` but whose keys are non-enumerable",
+      "A proxy-wrapped object that throws a `TypeError` whenever an unknown key is read"
+    ],
+    "correctIndex": 0,
+    "explanation": "A null-prototype object has no inherited properties from `Object.prototype`, avoiding collisions with user-supplied keys like `'constructor'` or `'toString'` in dictionary maps."
+  },
+  {
+    "id": "css-17",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "How do CSS cascade layers (`@layer`) affect specificity compared to unlayered styles?",
+    "options": [
+      "Layered styles always beat unlayered styles, regardless of how specific the selectors are",
+      "Higher-order layers lose to lower-order layers when `!important` is omitted",
+      "Unlayered styles override layered styles even when the layered selector is more specific",
+      "Layer order only applies to custom properties and does not affect rule precedence"
+    ],
+    "correctIndex": 2,
+    "explanation": "In the normal cascade, unlayered rules take precedence over layered rules, and later layers beat earlier layers—making `@layer` ideal for design system resets and base tokens."
+  },
+  {
+    "id": "arch-17",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What is the main architectural risk of sharing a monolithic component library across unrelated product lines without clear boundaries?",
+    "options": [
+      "Browsers refuse to cache bundles that export more than fifty components",
+      "TypeScript disables strict checking across workspace packages with shared types",
+      "Server components cannot import packages that contain CSS custom properties",
+      "Coupled release cycles and breaking changes slow down independent team delivery"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tight coupling on a shared package can turn routine updates into cross-team coordination bottlenecks; clear stability tiers, deprecation windows, and domain boundaries keep teams moving."
+  },
+  {
+    "id": "back-17",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "Why does a database index sometimes go unused on a query filtering by `WHERE LOWER(email) = ?`?",
+    "options": [
+      "A plain index on `email` stores raw values, not the result of `LOWER(email)`",
+      "B-tree indexes cannot serve equality comparisons on string columns, only on numeric ones",
+      "Databases automatically drop indexes whenever a column contains mixed case",
+      "Lowercase comparisons require a full-text search index rather than a B-tree"
+    ],
+    "correctIndex": 0,
+    "explanation": "Applying a function or expression to an indexed column prevents using a plain column index unless you define an expression/functional index (or normalize/collation-match data)."
+  },
+  {
+    "id": "api-17",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "When designing a webhook consumer endpoint, why must you verify the HMAC signature before processing the payload?",
+    "options": [
+      "To automatically decompress gzipped webhook bodies before JSON parsing",
+      "To authenticate that the request came from the sender and wasn't tampered with",
+      "To convert webhook delivery from at-least-once to guaranteed once-only execution",
+      "To prevent the sender from retrying failed deliveries with exponential backoff"
+    ],
+    "correctIndex": 1,
+    "explanation": "Public webhook URLs can be hit by anyone; verifying the shared-secret HMAC signature (ideally with timing-safe comparison and timestamp checks) ensures authenticity and integrity."
+  },
+  {
+    "id": "react-18",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "Why is deriving filtered or sorted lists during render preferred over syncing them into state via `useEffect`?",
+    "options": [
+      "It persists derived values in `sessionStorage` across browser reloads automatically",
+      "It defers list calculations to a background worker thread after paint",
+      "It avoids an extra render pass and prevents stale intermediate state between updates",
+      "It stops parent state changes from re-rendering the component altogether"
+    ],
+    "correctIndex": 2,
+    "explanation": "Syncing derived data in `useEffect` causes a second render after commit and risks temporary stale state; computing during render (with `useMemo` only if profiling shows it's expensive) stays consistent."
+  },
+  {
+    "id": "ts-18",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does `Record<Role, Permission[]>` enforce when `Role` is a string literal union?",
+    "options": [
+      "Every key in `Role` must be present on the object and map to a `Permission[]`",
+      "Only optional keys from `Role` are allowed, and missing keys default to `undefined`",
+      "The object keys are coerced to lowercase strings at compile time",
+      "Each `Permission[]` array is automatically made readonly at runtime"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mapped over a union `Role`, `Record<Role, V>` requires every member of `Role` to exist with type `V`, catching missing role mappings at compile time when a new role is added."
+  },
+  {
+    "id": "css-18",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "What is the practical difference between `visibility: hidden` and `display: none`?",
+    "options": [
+      "`display: none` keeps layout space reserved; `visibility: hidden` removes it",
+      "`visibility: hidden` hides the box but keeps its layout space; `display: none` removes it",
+      "`visibility: hidden` removes the element from the DOM tree; `display: none` only hides text",
+      "Both remove the element from layout, but `visibility: hidden` still fires click events"
+    ],
+    "correctIndex": 1,
+    "explanation": "`visibility: hidden` hides visual rendering while preserving the element's layout box, whereas `display: none` removes the box from layout flow entirely."
+  },
+  {
+    "id": "back-18",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What does the 'I' (isolation) property in ACID transactions govern?",
+    "options": [
+      "That committed data survives power loss, disk failures or database node restarts",
+      "That foreign key and check constraints are validated before commit",
+      "That a transaction only reads data from a single physical disk partition",
+      "How concurrent transactions see each other's intermediate and committed changes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Isolation controls concurrency anomalies—such as dirty reads, non-repeatable reads, and phantom reads—via locking or MVCC isolation levels (Read Committed, Repeatable Read, Serializable)."
+  },
+  {
+    "id": "react-19",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "Why does placing an Error Boundary *inside* a component's own `return` fail to catch errors thrown by that same component?",
+    "options": [
+      "Error boundaries only catch errors thrown inside `useEffect` cleanup callbacks and event handlers",
+      "Boundaries catch errors thrown by their descendants, not by the component that renders them",
+      "React disables error boundaries when a component has more than one state hook",
+      "Error boundaries require class components to return `null` instead of fallback JSX"
+    ],
+    "correctIndex": 1,
+    "explanation": "An error boundary only catches render/lifecycle/constructor errors thrown by components below it in the tree—so it must sit above the subtree you want to protect."
+  },
+  {
+    "id": "css-19",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "Why does `clamp(1rem, 2.5vw, 2rem)` improve responsive typography compared to a single `vw` value?",
+    "options": [
+      "It forces font size to stay fixed whenever the user zooms the browser page",
+      "It converts viewport units into container query units automatically",
+      "It replaces line-height calculations with equal vertical and horizontal padding",
+      "It scales fluidly with viewport width while enforcing minimum and maximum bounds"
+    ],
+    "correctIndex": 3,
+    "explanation": "`clamp(min, preferred, max)` keeps fluid scaling in the middle range while preventing text from becoming illegibly tiny on narrow screens or oversized on wide displays."
+  },
+  {
+    "id": "react-20",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "When migrating a legacy class or large React component, what is a strong signal to extract a custom hook or subcomponent?",
+    "options": [
+      "The component has fewer than three props and uses only a single `useState` call in its body",
+      "The component renders static JSX with no event handlers or side effects",
+      "The component only runs inside a server environment with no client state",
+      "State, effects, or markup span distinct responsibilities that are hard to test or reuse"
+    ],
+    "correctIndex": 3,
+    "explanation": "Splitting along cohesive domain or UI boundaries—such as isolating subscription/data logic in a custom hook or separating presentational pieces—improves readability, testability, and reuse."
+  },
+  {
+    "id": "js-20",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "Why does `typeof null === 'object'` exist in JavaScript, and how should you reliably check for `null`?",
+    "options": [
+      "It's a legacy type-tag quirk in JS; check `value === null` directly",
+      "`null` is a primitive object wrapper; check `value instanceof Object`",
+      "`typeof null` returns `'null'` only when `use strict` is enabled at the top",
+      "`Object.prototype.toString.call(null)` returns `'undefined'` in modern runtimes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Early JavaScript encoded object values with a type tag where `0` indicated an object and `null` was represented as the null pointer (`0x00`), so strict equality (`=== null`) is the right check."
+  },
+  {
+    "id": "react-21",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "What is the difference between storing a value in `useRef` and in `useState`?",
+    "options": [
+      "A ref is reset to its initial value on every render, while state is preserved between renders",
+      "Updating state is applied synchronously, while updating a ref is batched and applied later",
+      "A ref can only hold DOM nodes, while state can hold any other kind of value",
+      "Changing `ref.current` persists across renders but does not trigger a re-render"
+    ],
+    "correctIndex": 3,
+    "explanation": "A ref is a mutable box that survives renders: good for timer ids, DOM nodes or the previous value. Writing to it does not schedule a render, so anything shown on screen belongs in state. Avoid reading or writing refs during render."
+  },
+  {
+    "id": "js-21",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What is a limitation of deep-copying an object with `JSON.parse(JSON.stringify(obj))`?",
+    "options": [
+      "It cannot copy arrays, since JSON only supports plain objects and primitive values",
+      "It drops `undefined` and functions, turns Dates into strings, and fails on cycles",
+      "It only copies the top level, so nested objects are still shared with the original object",
+      "It converts every number into a string, which silently changes the values you stored"
+    ],
+    "correctIndex": 1,
+    "explanation": "The JSON round trip loses anything JSON cannot represent (undefined, functions, symbols, NaN becomes null, Date becomes a string) and fails on cycles. `structuredClone` handles Dates, Maps, Sets and cycles, though it still cannot clone functions."
+  },
+  {
+    "id": "ts-21",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does the non-null assertion operator (`value!`) do?",
+    "options": [
+      "Converts null and undefined into an empty default value of the declared type",
+      "Marks a variable as definitely assigned, which also makes it readonly afterwards",
+      "Tells the compiler to treat the value as non-null, with no runtime check at all",
+      "Throws an error at runtime if the value turns out to be null or undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "`!` is purely a compile-time claim. If you are wrong, the failure shows up later as a runtime TypeError. Prefer narrowing, optional chaining or an explicit check that handles the missing case."
+  },
+  {
+    "id": "css-21",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "Why is `:focus-visible` a better choice than removing outlines with `outline: none`?",
+    "options": [
+      "It shows focus rings to keyboard users while hiding them for most mouse clicks",
+      "It makes the focus ring render faster because it skips the browser's default styles",
+      "It focuses elements automatically on page load so that keyboard users can start typing",
+      "It is the only selector that works on form controls such as inputs and buttons"
+    ],
+    "correctIndex": 0,
+    "explanation": "Removing the outline makes keyboard navigation invisible (an accessibility failure). `:focus-visible` lets the browser's heuristics show the ring when it is useful, so you can style it without harming keyboard users."
+  },
+  {
+    "id": "arch-21",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What is the purpose of a performance budget in a front-end project?",
+    "options": [
+      "Reserving a fixed share of every sprint for optimizing the slowest pages of the app",
+      "Limiting how much memory the build tooling may use while bundling the application",
+      "Setting measurable limits, such as bundle size or LCP, that fail CI when exceeded",
+      "Capping how many network requests a user is allowed to make during a single session"
+    ],
+    "correctIndex": 2,
+    "explanation": "A budget turns 'the app got slower' into a failing check on the pull request, instead of a regression found weeks later. Typical tools are Lighthouse CI, bundle size checks and Web Vitals thresholds."
+  },
+  {
+    "id": "back-21",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "In the cache-aside pattern, what does the application do on a cache miss?",
+    "options": [
+      "Asks the cache itself to fetch the value from the database using a configured loader",
+      "Loads it from the database, stores it in the cache, then returns it to the caller",
+      "Writes the missing key to the cache first and lets the database catch up with it later",
+      "Returns an error to the caller and waits for a background job to fill the cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "In cache-aside (lazy loading) the application talks to both the cache and the database. Having the cache fetch by itself is read-through, and writing to the cache first is write-behind. Remember to expire or invalidate entries when the data changes."
+  },
+  {
+    "id": "api-21",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "What is the difference between `PUT` and `PATCH` when updating a resource?",
+    "options": [
+      "PUT can only create new resources, while PATCH is the method used to modify existing ones",
+      "PUT changes a single field at a time, while PATCH replaces the entire resource body",
+      "They behave the same, except that PATCH is the only one browsers can send as JSON",
+      "PUT replaces the whole resource with the body, while PATCH applies a partial update"
+    ],
+    "correctIndex": 3,
+    "explanation": "PUT is a full replacement and is idempotent. PATCH sends only the changes (for example JSON Merge Patch) and is not guaranteed to be idempotent. Omitting a field in a PUT effectively removes it."
+  },
+  {
+    "id": "arch-22",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "Why do build tools put content hashes in static asset filenames, such as `app.3f9a1c.js`?",
+    "options": [
+      "So the server can compress each file once and reuse that result for every client",
+      "So source maps can be matched to the right release when errors are reported",
+      "So files can be cached for a very long time, and any change produces a new URL",
+      "So the browser can verify that the file was not tampered with before it runs it"
+    ],
+    "correctIndex": 2,
+    "explanation": "With a hashed name you can serve `Cache-Control: max-age=31536000, immutable`. After a deploy, the short-lived HTML points to new filenames, so users get fresh code while unchanged files stay cached. Integrity checks are a separate feature (SRI)."
+  },
+  {
+    "id": "back-22",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What is the most reliable defense against SQL injection?",
+    "options": [
+      "Running the database user with read-only access for every query the app makes",
+      "Parameterized queries, which send user input separately from the SQL statement",
+      "Escaping quotes in user input with a regular expression before building the query",
+      "Rejecting any input that contains a keyword such as SELECT, DROP or UNION"
+    ],
+    "correctIndex": 1,
+    "explanation": "With prepared statements the database never parses user input as SQL. Escaping and blocklists are easy to bypass, and least-privilege database users limit the damage but do not prevent the injection."
+  },
+  {
+    "id": "api-22",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "Why should a single-page app use the authorization code flow with PKCE instead of the implicit flow?",
+    "options": [
+      "PKCE encrypts the access token so that it can safely be kept in localStorage afterwards",
+      "PKCE removes the need to register a client ID and redirect URI with the provider",
+      "It lets the app keep a client secret safely inside its JavaScript bundle, unlike the implicit flow",
+      "The code is exchanged using a one-time verifier, so tokens never travel through the URL"
+    ],
+    "correctIndex": 3,
+    "explanation": "The implicit flow returned tokens in the URL fragment, where they can leak through history and referrers. With PKCE the SPA proves it started the flow by sending a hashed challenge first and the matching verifier later. A browser app is a public client and cannot keep a secret."
+  },
+  {
+    "id": "react-22",
+    "kind": "multiple-choice",
+    "category": "React",
+    "prompt": "What is the recommended way to reset all of a form component's local state when its `userId` prop changes?",
+    "options": [
+      "Wrap the component in `React.memo` so that it re-initializes whenever `userId` changes",
+      "Keep the form values in a `useRef` so that they are cleared when the prop changes",
+      "Give the component `key={userId}` so that React mounts a fresh instance for each user",
+      "Call `setState` with the initial values inside a `useEffect` that depends on `userId`"
+    ],
+    "correctIndex": 2,
+    "explanation": "A different `key` tells React it is a different component instance, so state is discarded and recreated. Resetting in an effect works but renders once with stale values first, which can cause flicker and bugs."
+  },
+  {
+    "id": "js-22",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "Which pattern most commonly causes memory leaks in a long-lived single-page app?",
+    "options": [
+      "Using `Array.prototype.map` on very large arrays instead of writing a classic indexed `for` loop",
+      "Creating many short-lived objects that become unreachable right after each function call",
+      "Listeners, timers or subscriptions that are never removed and keep objects reachable",
+      "Declaring variables with `const` inside functions that are called many times in a loop"
+    ],
+    "correctIndex": 2,
+    "explanation": "Garbage collection frees what is unreachable. A forgotten `setInterval`, a `window` listener or a store subscription keeps its closure, and everything it references, alive. Always clean up in effects or teardown handlers."
+  },
+  {
+    "id": "js-23",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What does `['1', '2', '3'].map(parseInt)` return?",
+    "options": [
+      "[1, NaN, NaN], since `map` passes the index, which `parseInt` treats as the radix",
+      "[1, 2, 3], because `parseInt` converts each numeric string on its own, ignoring extra arguments",
+      "['1', '2', '3'], because `parseInt` returns its input unchanged when it receives an index",
+      "A TypeError, because `parseInt` cannot be used directly as a callback function"
+    ],
+    "correctIndex": 0,
+    "explanation": "`map` calls the callback with (value, index, array), so this runs `parseInt('2', 1)` and `parseInt('3', 2)`, which are invalid radixes. Write `map(Number)` or `map((s) => parseInt(s, 10))`."
+  },
+  {
+    "id": "ts-22",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does enabling the `noUncheckedIndexedAccess` compiler option change?",
+    "options": [
+      "Indexing is only allowed with `as const` values, so numeric keys must be literals",
+      "Indexing an array or record yields `T | undefined`, so you must handle a missing item",
+      "Out-of-range index access throws a RangeError at runtime instead of returning `undefined`",
+      "Arrays become tuples, so each index gets its own fixed type known at compile time"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without it, `items[0]` is typed `T` even when the array might be empty, which hides real bugs. With it the result includes `undefined`, so you narrow first. It affects types only, never runtime behavior."
+  },
+  {
+    "id": "ts-23",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does the mapped type `{ [K in keyof T]?: T[K] }` produce?",
+    "options": [
+      "A union of the value types found in `T`, with each member made optional",
+      "A type keeping only the keys of `T` whose properties are not already optional",
+      "A type with the same keys as `T`, all of them made optional, like `Partial<T>`",
+      "A type with the same keys as `T`, all of them made readonly instead of optional"
+    ],
+    "correctIndex": 2,
+    "explanation": "A mapped type iterates over the keys of another type and transforms each property. The `?` modifier makes each optional, which is exactly how `Partial<T>` is defined. `readonly` and `-?` are the other common modifiers."
+  },
+  {
+    "id": "ts-24",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What is the difference between `const user = data as User` and `const user: User = data`?",
+    "options": [
+      "`as` overrides the compiler's judgement, while the annotation checks that `data` is assignable to `User`",
+      "The annotation is erased at runtime, while `as` adds a runtime validation of the object's shape",
+      "`as` only works with classes, while annotations work with interfaces and type aliases alike",
+      "There is no difference at all, because both forms are checked using exactly the same assignability rule"
+    ],
+    "correctIndex": 0,
+    "explanation": "An annotation makes TypeScript verify the assignment. `as` is an assertion: you tell the compiler to trust you, which can hide mistakes, and neither form validates anything at runtime. Prefer annotations, `satisfies` or real validation of external data."
+  },
+  {
+    "id": "css-22",
+    "kind": "multiple-choice",
+    "category": "CSS",
+    "prompt": "How does an element with `position: absolute` decide what it is positioned relative to?",
+    "options": [
+      "The viewport, which is why absolutely positioned elements ignore the scrolling of the page",
+      "Its nearest positioned ancestor (any `position` except `static`), or the root",
+      "Its direct parent element, whatever that parent's own `position` value happens to be",
+      "The nearest ancestor that is a flex or grid container, or else the `body` element itself"
+    ],
+    "correctIndex": 1,
+    "explanation": "The containing block is the closest ancestor with `position` relative, absolute, fixed or sticky (a transform can also create one). That is why `position: relative` on a wrapper is the usual way to anchor children. Fixed elements are the ones tied to the viewport."
+  },
+  {
+    "id": "arch-23",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What is the 'strangler fig' approach to replacing a legacy front end?",
+    "options": [
+      "Run both apps side by side permanently, and let each user choose which one to use",
+      "Copy the legacy code into the new codebase and refactor it in place, skipping the router",
+      "Route by route, build the new app in front of the old one and retire old pages gradually",
+      "Freeze the legacy code and rewrite everything in a new repository, then switch over in one big launch"
+    ],
+    "correctIndex": 2,
+    "explanation": "A proxy or router sends migrated routes to the new app and the rest to the old one, so you ship value early, can roll back per route, and avoid a risky big-bang rewrite. The old system shrinks until it can be removed."
+  },
+  {
+    "id": "arch-24",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What does Real User Monitoring (RUM) tell you that lab tests such as Lighthouse cannot?",
+    "options": [
+      "Which functions are slowest, measured by deterministic profiling on one fixed machine",
+      "Whether a change passes your performance budget before the code is merged to main",
+      "How a page behaves under a throttled, simulated mobile connection in your CI pipeline",
+      "How real users on varied devices and networks actually experience your pages"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lab tests are repeatable but synthetic, so they are great for catching regressions in CI. RUM collects Web Vitals from real sessions, including slow devices, flaky networks and geography, which is what you really need to optimize for."
+  },
+  {
+    "id": "arch-25",
+    "kind": "multiple-choice",
+    "category": "Front-End Architecture",
+    "prompt": "What is the main benefit of consumer-driven contract tests between a front end and an API?",
+    "options": [
+      "They catch breaking API changes by checking the provider against what consumers actually use",
+      "They replace end-to-end tests by running the whole system against a shared staging database",
+      "They generate the API's documentation automatically from the front end's recorded network calls",
+      "They guarantee that the API responds quickly enough to meet the UI's performance budget"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each consumer publishes the requests and responses it depends on (for example with Pact). The provider's pipeline verifies them, so a breaking change fails fast without a full end-to-end environment."
+  },
+  {
+    "id": "back-23",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "What is the expand/contract (parallel change) approach to a database schema migration?",
+    "options": [
+      "Run the old and new schemas in two separate databases and sync them with a nightly job",
+      "Add the new structure first, migrate data and code over, then remove the old structure later",
+      "Take the app offline for a maintenance window, alter the schema in one step, then bring it back",
+      "Rename the column in place and rely on the ORM to translate between the old and new names"
+    ],
+    "correctIndex": 1,
+    "explanation": "During a rolling deploy, old and new app versions run at the same time, so every step must work for both. Expand (add), migrate (backfill and switch reads and writes), then contract (drop) keeps deployments zero-downtime and reversible."
+  },
+  {
+    "id": "back-24",
+    "kind": "multiple-choice",
+    "category": "Backend Awareness",
+    "prompt": "How can you most reliably avoid deadlocks between concurrent database transactions?",
+    "options": [
+      "Retry a failed transaction immediately, in a tight loop, until one of the attempts succeeds",
+      "Hold locks for as long as possible so that other transactions cannot interleave with yours",
+      "Acquire locks in a consistent order everywhere, and keep transactions short",
+      "Run every transaction at the lowest isolation level so that no locks are ever taken at all"
+    ],
+    "correctIndex": 2,
+    "explanation": "A deadlock needs a cycle: A waits for B while B waits for A. Locking rows or tables in the same global order breaks the cycle, and short transactions shrink the window. Databases still detect and abort deadlocks, so also retry with backoff."
+  },
+  {
+    "id": "api-23",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "What is the main drawback of using stateless JWTs as session tokens?",
+    "options": [
+      "They must be looked up in a database on every request, so they cannot scale horizontally",
+      "They cannot carry any user claims, so an extra lookup is needed on each request",
+      "They can only be read by the server, so clients never know when they expire",
+      "They are hard to revoke before they expire, because the servers do not track them"
+    ],
+    "correctIndex": 3,
+    "explanation": "A signed JWT is valid until its `exp`, so logging out or banning a user needs extra machinery: short lifetimes with refresh tokens, or a revocation list (which brings the state back). The claims are readable by the client, just not changeable."
+  },
+  {
+    "id": "api-24",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "How should an API expose a long-running operation, such as generating a large report?",
+    "options": [
+      "Reply 202 Accepted with a status URL that the client can poll, or be notified by a webhook",
+      "Keep the HTTP connection open for as long as it takes, then return 200 when the work finishes",
+      "Return 200 immediately with an empty body and let the client guess when the result is ready",
+      "Reject the request with 413 and ask the client to split the work into several smaller calls"
+    ],
+    "correctIndex": 0,
+    "explanation": "202 Accepted means 'received, not finished'. The response points to a status resource (Location header) that reports progress and eventually links to the result, avoiding timeouts on proxies and load balancers."
+  },
+  {
+    "id": "api-25",
+    "kind": "multiple-choice",
+    "category": "APIs",
+    "prompt": "What does a token bucket rate limiter allow that a strict fixed-rate limiter does not?",
+    "options": [
+      "Different limits per endpoint without storing any state about earlier requests",
+      "Short bursts up to the bucket size, while still enforcing the average rate over time",
+      "Unlimited requests from clients that authenticate with a valid API key",
+      "Requests above the limit are queued forever instead of being rejected outright with a 429 status"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tokens refill at a steady rate and each request spends one. A client that has been idle can burst up to the bucket capacity, but cannot exceed the refill rate over time. It is a popular, forgiving choice for APIs."
+  }
+]

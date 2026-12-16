@@ -28,6 +28,8 @@ describe("Grouping tests by part of the site", () => {
       ["src/app/_home/__tests__/LabStrip.test.tsx", "Homepage"],
       ["src/lib/__tests__/lab.test.ts", "Homepage"],
       ["src/lib/__tests__/consultation.test.ts", "Services"],
+      ["src/lib/interview/__tests__/ranks.test.ts", "Tech interview gym"],
+      ["src/app/interview/__tests__/InterviewGym.test.tsx", "Tech interview gym"],
       ["src/lib/scope/__tests__/estimate.test.ts", "Project scoping"],
       ["src/app/api/scope-summary/__tests__/route.test.ts", "Project scoping"],
       ["src/app/scope/__tests__/ScopeWizard.test.tsx", "Project scoping"],

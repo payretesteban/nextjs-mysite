@@ -42,9 +42,25 @@
   --animate-ticker: ticker 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   /* Keep the 5s in step with AUTOPLAY_MS in src/app/_home/LabStrip.tsx */
   --animate-lab-progress: lab-progress 5s linear both;
+  /* Interview gym: the new rank's creature pops in */
+  --animate-rank-pop: rank-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 /* Test results page */
+@keyframes rank-pop {
+  0% {
+    transform: scale(0.2) rotate(-25deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.25) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -107,6 +123,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
+  .animate-rank-pop,
   .animate-caret,
   .animate-ticker,
   .animate-gauge,

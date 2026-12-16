@@ -13,6 +13,7 @@ export default function LabPreview({ kind, tests, href = "/" }: { kind: PreviewK
       {kind === "tests" && <TestsPreview stats={tests} />}
       {kind === "scope" && <ScopePreview />}
       {kind === "aiCost" && <AiCostPreview />}
+      {kind === "quiz" && <QuizPreview />}
       {kind === "website" && <WebsitePreview host={hostOf(href)} />}
       {kind === "generic" && <GenericPreview />}
     </div>
@@ -102,6 +103,30 @@ function AiCostPreview() {
         <span className="font-mono text-emerald-700 dark:text-emerald-400">$18</span>
       </div>
       <div className="font-mono text-[10px] text-slate-600 dark:text-slate-400">🤖 → ▤ + ✦ · −92% tokens</div>
+    </div>
+  );
+}
+
+/** A mini quiz: one ticked answer out of three, and the rank creature beside them. */
+function QuizPreview() {
+  return (
+    <div className="flex h-full items-center gap-3 bg-slate-50 px-4 text-[10.5px] text-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+      <div className="flex flex-1 flex-col gap-1">
+        {["A", "B", "C"].map((k) => (
+          <span
+            key={k}
+            className={`flex items-center gap-1.5 rounded px-1.5 py-0.5 ${k === "B" ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-200" : "bg-slate-200 dark:bg-slate-700"}`}
+          >
+            <span className="font-mono font-bold">{k}</span>
+            <span className={`h-1.5 rounded-full ${k === "B" ? "w-16 bg-emerald-600" : "w-12 bg-slate-400 dark:bg-slate-500"}`} />
+            {k === "B" && <span className="ml-auto">✓</span>}
+          </span>
+        ))}
+      </div>
+      <div className="flex flex-col items-center">
+        <span className="text-3xl leading-none">🦆</span>
+        <span className="mt-1 font-mono text-[9px]">rank 4/12</span>
+      </div>
     </div>
   );
 }

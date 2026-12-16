@@ -1,0 +1,135 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { getSummary, resetProgress } from "@/lib/interview/api";
+import { rankById, rankFor, rankIndex, type Rank } from "@/lib/interview/ranks";
+import type { Category, Question } from "@/lib/interview/types";
+import ActiveQuestion from "./ActiveQuestion";
+import { RankUp, SharedRank } from "./Celebrations";
+import { CategoryFilter } from "./parts";
+import QuestionBrowser from "./QuestionBrowser";
+import RankCard from "./RankCard";
+import { useActiveQuestion } from "./useActiveQuestion";
+import { PAGE_SIZE, useQuestions } from "./useQuestions";
+import { useSummary } from "./useSummary";
+
+/**
+ * The Tech interview gym (design B): the rank card with progress by topic on the left, the topic filter,
+ * the active question and "Browse all questions" on the right (stacked on phones). After each answer it
+ * checks the rank and shows "Rank up!" when the visitor climbs. A shared link (?rank=duck) shows a banner.
+ * Everything runs in the browser: questions come from /interview/questions.json, progress stays in storage.
+ */
+export default function InterviewGym() {
+  const [category, setCategory] = useState<Category | null>(null);
+  const [page, setPage] = useState(1);
+  // Bumped after every answer so the list order/stats and the summary refetch
+  const [version, setVersion] = useState(0);
+  const [rankUp, setRankUp] = useState<{ rank: Rank; previous: Rank | null } | null>(null);
+  const [hideShared, setHideShared] = useState(false);
+  const questionRef = useRef<HTMLElement>(null);
+
+  const sharedRank = rankById(useSearchParams().get("rank"));
+  const summary = useSummary(version);
+  // The rank before this answer, from the summary currently on screen
+  const currentRank = summary.status === "ready" ? rankFor(summary.data.masteredQuestions, summary.data.totalQuestions) : null;
+
+  /** After an answer: refresh the list and summary, and celebrate if the rank went up. */
+  const onAnswered = () => {
+    setVersion((v) => v + 1);
+    const before = currentRank;
+    void getSummary().then((s) => {
+      const after = rankFor(s.masteredQuestions, s.totalQuestions);
+      if (before && rankIndex(after) > rankIndex(before)) setRankUp({ rank: after, previous: before });
+    });
+  };
+
+  const active = useActiveQuestion(category, onAnswered);
+  const list = useQuestions(category, page, version);
+
+  const changeCategory = (next: Category | null) => {
+    setCategory(next);
+    setPage(1);
+  };
+
+  const handleReset = async () => {
+    await resetProgress();
+    setRankUp(null);
+    setPage(1);
+    setVersion((v) => v + 1);
+    await active.restart();
+  };
+
+  /** Picks a question from the list and brings it into view. */
+  const select = (question: Question) => {
+    active.select(question);
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    questionRef.current?.scrollIntoView?.({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
+  const activeId = active.state.phase === "ready" ? active.state.question.id : null;
+  const totalPages = list.state.status === "ready" ? Math.max(1, Math.ceil(list.state.data.total / PAGE_SIZE)) : 1;
+  const state = active.state;
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start">
+      <aside className="lg:sticky lg:top-24">
+        {summary.status === "ready" && <RankCard summary={summary.data} onReset={() => void handleReset()} />}
+        {summary.status === "loading" && <div className="h-40 animate-pulse rounded-2xl bg-slate-100 motion-reduce:animate-none dark:bg-slate-900" />}
+      </aside>
+
+      <div className="min-w-0 space-y-4">
+        {sharedRank && !hideShared && <SharedRank rank={sharedRank} onClose={() => setHideShared(true)} />}
+        {rankUp && <RankUp rank={rankUp.rank} previous={rankUp.previous} onClose={() => setRankUp(null)} />}
+
+        <CategoryFilter value={category} onChange={changeCategory} />
+
+        <section ref={questionRef} aria-label="Active question" className="scroll-mt-24">
+          {state.phase === "loading" && <div className="h-72 animate-pulse rounded-2xl bg-slate-100 motion-reduce:animate-none dark:bg-slate-900" />}
+          {state.phase === "error" && (
+            <div role="alert" className="rounded-2xl border border-rose-200 p-5 dark:border-rose-900">
+              <p className="text-rose-700 dark:text-rose-300">{state.message}</p>
+              <button type="button" onClick={() => void active.retry()} className="mt-2 font-semibold text-sky-800 underline dark:text-sky-300">
+                Try again
+              </button>
+            </div>
+          )}
+          {state.phase === "done" && (
+            <div className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
+              <p className="text-slate-800 dark:text-slate-200">You&apos;ve answered every question here this session. Impressive stamina.</p>
+              <button
+                type="button"
+                onClick={() => void active.restart()}
+                className="mt-3 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+              >
+                Start over
+              </button>
+            </div>
+          )}
+          {state.phase === "ready" && (
+            <ActiveQuestion
+              question={state.question}
+              options={state.options}
+              selected={state.selected}
+              result={state.result}
+              submitting={state.submitting}
+              answerError={state.answerError}
+              onAnswer={(choice) => void active.answer(choice)}
+              onNext={() => void active.next()}
+            />
+          )}
+        </section>
+
+        <QuestionBrowser
+          state={list.state}
+          activeId={activeId}
+          page={page}
+          totalPages={totalPages}
+          onSelect={select}
+          onPage={setPage}
+          onRetry={list.retry}
+        />
+      </div>
+    </div>
+  );
+}
