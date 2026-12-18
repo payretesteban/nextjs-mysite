@@ -26,6 +26,26 @@ export function RichText({ text }: { text: string }) {
   );
 }
 
+/**
+ * Splits a prompt into its question and an optional code block: everything after the first blank line
+ * is code (e.g. "What is the output order?\n\nconsole.log('A')…"), shown with its line breaks.
+ */
+export function splitPrompt(prompt: string): { text: string; code: string | null } {
+  const at = prompt.indexOf("\n\n");
+  if (at === -1) return { text: prompt, code: null };
+  return { text: prompt.slice(0, at), code: prompt.slice(at + 2) };
+}
+
+/** A question's code sample: monospace, line breaks kept, scrolls sideways on narrow screens. */
+export function CodeBlock({ code }: { code: string }) {
+  return (
+    // Focusable so keyboard users can scroll a long line sideways
+    <pre tabIndex={0} className="mt-3 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 rounded-xl bg-slate-100 px-4 py-3 font-mono text-sm leading-relaxed text-slate-800 dark:bg-slate-950 dark:text-sky-200">
+      <code>{code}</code>
+    </pre>
+  );
+}
+
 /** Small pill with the question's topic. */
 export function CategoryBadge({ category }: { category: Category }) {
   return (

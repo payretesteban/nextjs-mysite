@@ -46,3 +46,6 @@ package-lock.json
 
 # preview images from Claude sessions
 /Claude outputs/
+
+# scratch folder for files waiting to be deleted (Claude sessions)
+_to_delete/

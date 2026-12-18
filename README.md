@@ -17,7 +17,7 @@ The source code for my personal website, [estebanpayret.com](https://www.esteban
 | `/read-listen` | Read & Listen: short AI-written texts in two languages side by side, from A1 to C2, read aloud by the browser |
 | `/ai-cost-case` | AI Cost Case: a demo case study of a fictional company's AI agents, with a before/after flow diagram, where the money went, the redesign and a cost calculator |
 | `/scope` | Project Scoping Assistant: seven questions, then a rough size, week range, phases, what moves the estimate, risks and an AI-written summary |
-| `/interview` | Tech interview gym: 150 multiple-choice questions (React, JavaScript, TypeScript, CSS, front-end architecture, backend, APIs) with explanations, progress by topic and a humorous rank from 🐌 Brainless Slug to 🧙 Technical Super Wizard |
+| `/interview` | Tech interview gym: 190 multiple-choice questions (React, JavaScript, TypeScript, CSS, front-end architecture, backend, APIs) with explanations, runs of 100 questions (unanswered ones first), progress by topic and a humorous rank from 🐌 Brainless Slug to 🧙 Technical Super Wizard |
 
 Other features: a ⌘K / Ctrl+K command menu, a site-wide "fun mode", a 404 page, a sitemap and robots.txt, and the site version in the footer.
 
@@ -97,6 +97,7 @@ The 🎨 button in the header (and the ⌘K menu) switches between themes: Circu
 
 - Questions live in `public/interview/questions.json` (`id`, `kind`, `category`, `prompt`, `options`, `correctIndex`, `explanation`; topics in `src/lib/interview/types.ts`). Wrap code in backticks to show it in a code font. `src/lib/interview/__tests__/questionsData.test.ts` checks the file (unique ids, answers spread across positions, no "longest option is right" giveaway, at least 15 per topic).
 - **Grading happens in the browser, on purpose.** The file includes the answers, so anyone can see them in the browser's developer tools. That keeps the page completely static: no server call per answer, nothing that counts against Vercel's free tier. Grading on the server (an API route that returns only right/wrong and the explanation) would hide them, at the cost of one function call per answer.
+- Practice comes in **runs of 100 questions** (`RUN_SIZE` in `src/lib/interview/runStore.ts`). A new run takes every question never answered first, in random order, then fills up with the ones answered before: last answer wrong first, then the lowest success rate, then the oldest. The run is saved (`ep-interview-run-v1`) so it can span visits; "New run" or a reset starts another. The topic filter works inside the run.
 - Progress is saved per browser (`localStorage` key `ep-interview-progress-v1`). The rank is the share of all questions whose latest answer was right; ranks and jokes are in `src/lib/interview/ranks.ts`. "Share my rank" links to `/interview?rank=<id>`, which shows that rank as a banner.
 - Ported from a standalone Vite practice app; the logic (`api.ts`, `sorting.ts`, `progressStore.ts`, `stats.ts`) and its tests came over almost unchanged, the screens were rebuilt with the site's styles so every theme applies.
 

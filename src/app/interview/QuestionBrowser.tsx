@@ -2,7 +2,7 @@
 
 import { formatPercent, successRate } from "@/lib/interview/stats";
 import type { LoadState, Page, Question } from "@/lib/interview/types";
-import { CategoryBadge, RichText } from "./parts";
+import { CategoryBadge, RichText, splitPrompt } from "./parts";
 
 interface QuestionBrowserProps {
   id?: string;
@@ -54,7 +54,7 @@ export default function QuestionBrowser({ id, state, activeId, page, totalPages,
                   >
                     <CategoryBadge category={q.category} />
                     <span className="line-clamp-2 min-w-0 flex-1 text-sm text-slate-800 dark:text-slate-200">
-                      <RichText text={q.prompt} />
+                      <RichText text={splitPrompt(q.prompt).text} />
                     </span>
                     <span className="shrink-0 font-mono text-xs text-slate-600 dark:text-slate-400">
                       {q.lastCorrect === true && <span className="text-emerald-700 dark:text-emerald-400">✓ </span>}

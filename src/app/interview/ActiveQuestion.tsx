@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { formatPercent, successRate } from "@/lib/interview/stats";
 import type { AnswerResult, Question } from "@/lib/interview/types";
-import { CARD, CategoryBadge, RichText } from "./parts";
+import { CARD, CategoryBadge, CodeBlock, RichText, splitPrompt } from "./parts";
 
 type OptionState = "idle" | "selected" | "correct" | "wrong";
 
@@ -58,6 +58,7 @@ interface ActiveQuestionProps {
  */
 export default function ActiveQuestion({ question, options, selected, result, submitting, answerError, onAnswer, onNext }: ActiveQuestionProps) {
   const rate = successRate(question);
+  const prompt = splitPrompt(question.prompt);
   const locked = submitting || result !== null;
   const heading = useRef<HTMLHeadingElement>(null);
   const firstQuestion = useRef(question.id);
@@ -104,8 +105,9 @@ export default function ActiveQuestion({ question, options, selected, result, su
       </div>
 
       <h2 ref={heading} tabIndex={-1} className="mt-3 text-lg leading-snug font-semibold text-slate-900 outline-none sm:text-xl dark:text-slate-100">
-        <RichText text={question.prompt} />
+        <RichText text={prompt.text} />
       </h2>
+      {prompt.code && <CodeBlock code={prompt.code} />}
 
       <div className="mt-4 grid gap-2.5" role="group" aria-label="Answer options">
         {options.map((option, i) => {

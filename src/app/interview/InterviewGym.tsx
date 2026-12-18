@@ -11,8 +11,10 @@ import { CategoryFilter } from "./parts";
 import QuestionBrowser from "./QuestionBrowser";
 import RankCard from "./RankCard";
 import RankDock from "./RankDock";
+import { RunDone, RunProgress } from "./RunProgress";
 import { useActiveQuestion } from "./useActiveQuestion";
 import { PAGE_SIZE, useQuestions } from "./useQuestions";
+import { useRun } from "./useRun";
 import { useSummary } from "./useSummary";
 
 /** id of the "Browse all questions" panel, so the phone rank panel can open it. */
@@ -22,7 +24,8 @@ const BROWSER_ID = "all-questions";
  * The Tech interview gym (design B): the rank card with progress by topic on the left, the topic filter,
  * the active question and "Browse all questions" on the right. Below lg (phones, tablets) the question
  * comes first and the rank moves to a bar pinned to the bottom of the screen (RankDock). After each answer it
- * checks the rank and shows "Rank up!" when the visitor climbs. A shared link (?rank=duck) shows a banner.
+ * checks the rank and shows "Rank up!" when the visitor climbs. Questions come in runs of 100 (never-answered
+ * questions first); the line above the question shows the run's progress. A shared link (?rank=duck) shows a banner.
  * Everything runs in the browser: questions come from /interview/questions.json, progress stays in storage.
  */
 export default function InterviewGym() {
@@ -36,6 +39,7 @@ export default function InterviewGym() {
 
   const sharedRank = rankById(useSearchParams().get("rank"));
   const summary = useSummary(version);
+  const run = useRun(version);
   // The rank before this answer, from the summary currently on screen
   const currentRank = summary.status === "ready" ? rankFor(summary.data.masteredQuestions, summary.data.totalQuestions) : null;
 
@@ -55,14 +59,22 @@ export default function InterviewGym() {
   const changeCategory = (next: Category | null) => {
     setCategory(next);
     setPage(1);
+    // Nothing on screen (this topic's part of the run is done): load one from the new topic
+    if (active.state.phase === "done") void active.next(next);
   };
 
   const handleReset = async () => {
     await resetProgress();
     setRankUp(null);
     setPage(1);
-    setVersion((v) => v + 1);
     await active.restart();
+    setVersion((v) => v + 1);
+  };
+
+  /** Ends this run and starts another (never-answered questions first). */
+  const newRun = async () => {
+    await active.restart();
+    setVersion((v) => v + 1);
   };
 
   /** Picks a question from the list and brings it into view. */
@@ -102,6 +114,7 @@ export default function InterviewGym() {
         )}
 
         <CategoryFilter value={category} onChange={changeCategory} />
+        {run.status === "ready" && <RunProgress run={run.data} onNewRun={() => void newRun()} />}
 
         <section ref={questionRef} aria-label="Active question" className="scroll-mt-24">
           {state.phase === "loading" && <div className="h-72 animate-pulse rounded-2xl bg-slate-100 motion-reduce:animate-none dark:bg-slate-900" />}
@@ -114,16 +127,12 @@ export default function InterviewGym() {
             </div>
           )}
           {state.phase === "done" && (
-            <div className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
-              <p className="text-slate-800 dark:text-slate-200">You&apos;ve answered every question here this session. Impressive stamina.</p>
-              <button
-                type="button"
-                onClick={() => void active.restart()}
-                className="mt-3 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
-              >
-                Start over
-              </button>
-            </div>
+            <RunDone
+              run={run.status === "ready" ? run.data : null}
+              category={category}
+              onNewRun={() => void newRun()}
+              onAllTopics={() => changeCategory(null)}
+            />
           )}
           {state.phase === "ready" && (
             <ActiveQuestion

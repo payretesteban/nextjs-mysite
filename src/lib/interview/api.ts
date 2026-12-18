@@ -1,5 +1,7 @@
 import { clearProgress, readProgress, recordAnswer } from './progressStore'
-import { DEFAULT_SORT, randomSeed, sortQuestions } from './sorting'
+import { clearRun, readRun, RUN_SIZE, writeRun } from './runStore'
+import type { Run } from './runStore'
+import { DEFAULT_SORT, randomSeed, shuffle, sortQuestions } from './sorting'
 import type { SortKey } from './sorting'
 import { CATEGORIES, isCategory } from './types'
 import type {
@@ -11,6 +13,7 @@ import type {
   ProgressMap,
   Question,
   QuestionRecord,
+  RunStatus,
   UserSummary,
 } from './types'
 
@@ -117,6 +120,62 @@ export async function listQuestions({
   return { items: all.slice(start, start + pageSize), total: all.length }
 }
 
+/**
+ * Picks the questions for a new run: every question never answered comes first (in random order), then,
+ * if there is room, the ones answered before: last answer wrong first, then the lowest success rate,
+ * then the ones answered longest ago.
+ */
+export function pickRunIds(records: QuestionRecord[], progress: ProgressMap, size: number, seed: number | null): string[] {
+  const ordered = seed === null ? records : shuffle(records, seed)
+  const fresh = ordered.filter((r) => !progress[r.id]?.attempts)
+  const seen = ordered
+    .filter((r) => progress[r.id]?.attempts)
+    .sort((a, b) => {
+      const pa = progress[a.id]!
+      const pb = progress[b.id]!
+      return (
+        Number(pa.lastCorrect) - Number(pb.lastCorrect) ||
+        pa.correct / pa.attempts - pb.correct / pb.attempts ||
+        pa.lastAnsweredAt.localeCompare(pb.lastAnsweredAt)
+      )
+    })
+  return [...fresh, ...seen].slice(0, size).map((r) => r.id)
+}
+
+function newRun(records: QuestionRecord[]): Run {
+  const run = { ids: pickRunIds(records, readProgress(), RUN_SIZE, shuffleSeed === null ? null : randomSeed()), answered: {} }
+  writeRun(run)
+  return run
+}
+
+/** The saved run, cleaned of questions no longer in the file; a new one if there is none. */
+function currentRun(records: QuestionRecord[]): Run {
+  const saved = readRun()
+  if (!saved) return newRun(records)
+  const known = new Set(records.map((r) => r.id))
+  const ids = saved.ids.filter((id) => known.has(id))
+  if (ids.length === 0) return newRun(records)
+  const answered = Object.fromEntries(Object.entries(saved.answered).filter(([id]) => known.has(id)))
+  return { ids, answered }
+}
+
+/** How far along the current run is. */
+export async function getRunStatus(): Promise<RunStatus> {
+  const run = currentRun(await loadRecords())
+  const results = Object.values(run.answered)
+  return {
+    size: run.ids.length,
+    answered: results.length,
+    right: results.filter(Boolean).length,
+    complete: run.ids.every((id) => id in run.answered),
+  }
+}
+
+/** Ends the current run and picks a new one (questions never answered first). */
+export async function startNewRun(): Promise<void> {
+  newRun(await loadRecords())
+}
+
 interface NextQuestionParams {
   category?: Category | null
   /** Question ids to skip (answered earlier this session). */
@@ -124,15 +183,20 @@ interface NextQuestionParams {
   sort?: SortKey
 }
 
-/** The first question in the current order that isn't excluded, or null. */
+/**
+ * The first question of the current run, in the current order, that hasn't been answered in the run
+ * and isn't excluded; null when the run (or its part in this category) is finished.
+ */
 export async function getNextQuestion({
   category = null,
   excludeIds = new Set(),
   sort = DEFAULT_SORT,
 }: NextQuestionParams = {}): Promise<Question | null> {
   const records = await loadRecords()
+  const run = currentRun(records)
+  const inRun = new Set(run.ids)
   const all = buildQuestions(records, readProgress(), category, sort)
-  return all.find((q) => !excludeIds.has(q.id)) ?? null
+  return all.find((q) => inRun.has(q.id) && !(q.id in run.answered) && !excludeIds.has(q.id)) ?? null
 }
 
 /**
@@ -147,6 +211,11 @@ export async function submitAnswer(questionId: string, choice: string): Promise<
   const correctOption = record.options[record.correctIndex]
   const correct = choice === correctOption
   const progress = recordAnswer(questionId, correct)
+  // Counts toward the run only the first time it's answered in the run
+  const run = currentRun(records)
+  if (run.ids.includes(questionId) && !(questionId in run.answered)) {
+    writeRun({ ...run, answered: { ...run.answered, [questionId]: correct } })
+  }
   return {
     correct,
     correctOption,
@@ -158,6 +227,7 @@ export async function submitAnswer(questionId: string, choice: string): Promise<
 /** Erases every saved attempt so all stats start from zero. */
 export async function resetProgress(): Promise<void> {
   clearProgress()
+  clearRun()
   if (shuffleSeed !== null) shuffleSeed = randomSeed()
 }
 

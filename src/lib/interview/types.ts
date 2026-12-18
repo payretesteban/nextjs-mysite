@@ -49,6 +49,15 @@ export type QuestionRecord = QuestionBase &
     explanation: string
   }
 
+/** Progress through the current practice run. */
+export interface RunStatus {
+  /** Questions in the run (100, or fewer if the file has fewer). */
+  size: number
+  answered: number
+  right: number
+  complete: boolean
+}
+
 /** What we remember about one question for this user. */
 export interface Progress {
   attempts: number

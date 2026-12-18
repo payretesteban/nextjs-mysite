@@ -226,6 +226,15 @@ describe("Tech interview gym", () => {
     expect(code.parentElement).toHaveTextContent("What does useMemo return?");
   });
 
+  it("shows a code sample after a blank line as a code block with its line breaks", async () => {
+    stubQuestionsFetch([{ ...makeRecord(1), prompt: "What is the output order?\n\nconsole.log('A')\nconsole.log('B')" }]);
+    render(<InterviewGym />);
+    const h = await within(await screen.findByRole("region", { name: /active question/i })).findByRole("heading", { level: 2 });
+    expect(h).toHaveTextContent(/^What is the output order\?$/);
+    const code = within(activeRegion()).getByText(/console\.log\('A'\)/);
+    expect(code.closest("pre")?.textContent).toBe("console.log('A')\nconsole.log('B')");
+  });
+
   it("shows an error with a retry when the questions can't load", async () => {
     vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("", { status: 500 }))));
     render(<InterviewGym />);
@@ -269,6 +278,45 @@ describe("Tech interview gym", () => {
       await user.click(within(sheet()).getByRole("button", { name: "Browse all questions" }));
       expect(browser.open).toBe(true);
       expect(screen.queryByRole("region", { name: /rank details/i })).toBeNull();
+    });
+  });
+
+  describe("runs", () => {
+    it("shows the run progress and finishes the run with a score", async () => {
+      stubQuestionsFetch([1, 2].map((n) => makeRecord(n)));
+      const user = await renderGym();
+      expect(screen.getByText("Run").parentElement).toHaveTextContent(/Run 0\/2 · , 0 right/);
+      expect(screen.getByRole("button", { name: "New run" })).toBeDisabled();
+
+      await user.click(within(activeRegion()).getByRole("button", { name: "Option B" }));
+      await waitFor(() => expect(screen.getByText("Run").parentElement).toHaveTextContent(/Run 1\/2 · , 1 right/));
+      await user.click(within(activeRegion()).getByRole("button", { name: /next question/i }));
+      await user.click(await within(activeRegion()).findByRole("button", { name: "Option A" }));
+      await user.click(within(activeRegion()).getByRole("button", { name: /next question/i }));
+
+      expect(await within(activeRegion()).findByText(/Run complete/)).toBeInTheDocument();
+      expect(activeRegion()).toHaveTextContent("2 questions, 1 right (50%)");
+      await user.click(within(activeRegion()).getByRole("button", { name: "Start a new run" }));
+      await waitFor(() => expect(heading()).toHaveTextContent(/Question \d/));
+      await waitFor(() => expect(screen.getByText("Run").parentElement).toHaveTextContent(/Run 0\/2 · , 0 right/));
+    });
+
+    it("says when a topic's part of the run is done and lets you switch topics", async () => {
+      stubQuestionsFetch([makeRecord(1, "React"), makeRecord(2, "CSS"), makeRecord(3, "React")]);
+      const user = await renderGym();
+      expect(heading()).toHaveTextContent("Question 1");
+      await user.click(screen.getByRole("button", { name: "CSS" }));
+      // The React question on screen stays; answer it, then the only CSS one
+      await user.click(within(activeRegion()).getByRole("button", { name: "Option B" }));
+      await user.click(within(activeRegion()).getByRole("button", { name: /next question/i }));
+      await waitFor(() => expect(heading()).toHaveTextContent("Question 2"));
+      await user.click(within(activeRegion()).getByRole("button", { name: "Option B" }));
+      await user.click(within(activeRegion()).getByRole("button", { name: /next question/i }));
+
+      expect(await within(activeRegion()).findByText("No CSS questions left in this run. Pick another topic, or start a new run.")).toBeInTheDocument();
+      await user.click(within(activeRegion()).getByRole("button", { name: "Show all topics" }));
+      await waitFor(() => expect(heading()).toHaveTextContent("Question 3"));
+      expect(screen.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "true");
     });
   });
 });

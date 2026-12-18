@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { getNextQuestion, submitAnswer } from '@/lib/interview/api'
+import { getNextQuestion, startNewRun, submitAnswer } from '@/lib/interview/api'
 import { errorMessage } from '@/lib/interview/errors'
 import { randomSeed, shuffle } from '@/lib/interview/sorting'
 import type { AnswerResult, Category, Question } from '@/lib/interview/types'
@@ -9,7 +9,7 @@ import type { AnswerResult, Category, Question } from '@/lib/interview/types'
 export type ActiveState =
   | { phase: 'loading' }
   | { phase: 'error'; message: string }
-  /** Nothing left to show in this filter for this session. */
+  /** Nothing left in this run (or in this run's part of the selected topic). */
   | { phase: 'done' }
   | {
       phase: 'ready'
@@ -29,9 +29,9 @@ interface UseActiveQuestion {
   /** Make a specific question (e.g. picked from the list) the active one. */
   select: (question: Question) => void
   answer: (choice: string) => Promise<void>
-  /** Load the next unanswered question for the current filter. */
-  next: () => Promise<void>
-  /** Forget this session's answered questions and load again. */
+  /** Load the next question of the run for the current filter (or for `category`, when switching topics). */
+  next: (category?: Category | null) => Promise<void>
+  /** Start a new run (questions never answered first) and load its first question. */
   restart: () => Promise<void>
   retry: () => Promise<void>
 }
@@ -58,7 +58,8 @@ export function useActiveQuestion(category: Category | null, onAnswered: () => v
     categoryRef.current = category
   }, [category])
 
-  const next = useCallback(async (): Promise<void> => {
+  const next = useCallback(async (category?: Category | null): Promise<void> => {
+    if (category !== undefined) categoryRef.current = category
     const mine = ++token.current
     try {
       const question = await getNextQuestion({
@@ -86,6 +87,7 @@ export function useActiveQuestion(category: Category | null, onAnswered: () => v
   const restart = useCallback(async (): Promise<void> => {
     answeredIds.current.clear()
     setState({ phase: 'loading' })
+    await startNewRun()
     await next()
   }, [next])
 

@@ -1932,6 +1932,286 @@
     "explanation": "`map` calls the callback with (value, index, array), so this runs `parseInt('2', 1)` and `parseInt('3', 2)`, which are invalid radixes. Write `map(Number)` or `map((s) => parseInt(s, 10))`."
   },
   {
+    "id": "js-24",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "How does `Promise.allSettled([a, b, c])` differ from `Promise.all([a, b, c])`?",
+    "options": [
+      "It waits for every promise and reports each one as fulfilled or rejected",
+      "It rejects as soon as any promise rejects, like `Promise.all` does",
+      "It resolves with the first promise that settles and ignores the rest",
+      "It runs the promises one after another instead of at the same time"
+    ],
+    "correctIndex": 0,
+    "explanation": "`allSettled` never short-circuits: it resolves once every promise has settled, with `{ status, value | reason }` for each. Use it when partial failure is fine, such as loading several independent widgets."
+  },
+  {
+    "id": "js-25",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What is the difference between `Promise.race` and `Promise.any`?",
+    "options": [
+      "`race` waits for all promises; `any` waits only for the fastest one",
+      "They are aliases; `any` is just the newer name for `race`",
+      "`race` settles with the first one to settle; `any` waits for the first success",
+      "`race` ignores rejections; `any` rejects on the first rejection it sees"
+    ],
+    "correctIndex": 2,
+    "explanation": "`race` mirrors whichever promise settles first, even a rejection (handy for timeouts). `any` ignores rejections and resolves with the first fulfilled value, rejecting with an `AggregateError` only if all of them fail."
+  },
+  {
+    "id": "js-26",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What is the output order?\n\nasync function run() {\n  console.log('1')\n  await null\n  console.log('2')\n}\nrun()\nconsole.log('3')",
+    "options": [
+      "1, 2, 3",
+      "3, 1, 2",
+      "1, 3, 2",
+      "2, 1, 3"
+    ],
+    "correctIndex": 2,
+    "explanation": "An async function runs synchronously until its first `await`. `await` then pauses it and schedules the rest as a microtask, so the caller logs 3 before the function resumes and logs 2."
+  },
+  {
+    "id": "js-27",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What does the second `.then` receive?\n\nfetchUser()\n  .then((user) => { fetchPosts(user.id) })\n  .then((posts) => console.log(posts))",
+    "options": [
+      "The posts, because `.then` waits for any promise started inside it",
+      "`undefined`, because the first callback doesn't return the promise",
+      "The user object, because `.then` passes its input along unchanged",
+      "Nothing: the chain throws because `fetchPosts` returns a promise"
+    ],
+    "correctIndex": 1,
+    "explanation": "A `.then` callback's return value feeds the next step. With braces and no `return`, it returns `undefined`, so the chain moves on without waiting for `fetchPosts`. Return the promise (or use `async`/`await`) to chain it."
+  },
+  {
+    "id": "js-28",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "In `request.then(parse).catch(showError).then(render)`, `parse` throws. What happens next?",
+    "options": [
+      "`render` is skipped because the chain is now permanently rejected",
+      "Both `showError` and `render` are skipped, and the error is unhandled",
+      "`showError` runs, and `render` runs only if `showError` rethrows",
+      "`showError` runs, then `render` runs with whatever `showError` returned"
+    ],
+    "correctIndex": 3,
+    "explanation": "A `.catch` handles the rejection and returns a normal (fulfilled) promise, so the chain recovers and the next `.then` runs with the catch handler's return value. Put `.catch` at the end if later steps should be skipped on error."
+  },
+  {
+    "id": "js-29",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What do the three calls return?\n\nfunction makeCounter() {\n  let count = 0\n  return () => ++count\n}\nconst a = makeCounter()\nconst b = makeCounter()\na(); a(); b()",
+    "options": [
+      "1, 2, 1",
+      "1, 2, 3",
+      "1, 1, 1",
+      "0, 1, 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each call to `makeCounter` creates a new `count` variable, and the returned function closes over its own copy. `a` and `b` keep separate private state, which is the classic closure pattern."
+  },
+  {
+    "id": "js-30",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "Given `const add = (a) => (b) => a + b`, what is `add(2)`?",
+    "options": [
+      "`NaN`, because `b` is still undefined when it runs",
+      "A function that adds 2 to whatever it is given next",
+      "2, because the second arrow function is never called",
+      "A syntax error, since arrow functions can't return arrows"
+    ],
+    "correctIndex": 1,
+    "explanation": "This is currying: `add(2)` returns the inner function with `a = 2` captured in a closure, so `add(2)(3)` is 5. It is a common way to build partially applied helpers."
+  },
+  {
+    "id": "js-31",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "Calling a function before the line that defines it: which works?",
+    "options": [
+      "Both `function greet() {}` and `const greet = () => {}` work, thanks to hoisting",
+      "Neither works, because JavaScript never hoists function definitions",
+      "Only `const greet = () => {}` works, because `const` is hoisted with its value",
+      "Only `function greet() {}` works; the `const` version throws a ReferenceError"
+    ],
+    "correctIndex": 3,
+    "explanation": "Function declarations are hoisted together with their body. A `const` binding is hoisted too, but stays in the temporal dead zone until its line runs, so calling it earlier throws."
+  },
+  {
+    "id": "js-32",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "You read `user.toString` and `user` has no own `toString` property. What does JavaScript do?",
+    "options": [
+      "Returns `undefined` straight away, since only own properties count",
+      "Looks it up on the prototype chain until it finds it or reaches `null`",
+      "Throws a TypeError because the property was never defined on `user`",
+      "Copies `toString` onto `user` from `Object` the first time it is read"
+    ],
+    "correctIndex": 1,
+    "explanation": "Property reads walk the prototype chain: the object, its prototype, that prototype's prototype, and so on. Plain objects find `toString` on `Object.prototype`. Only when the chain ends at `null` is the result `undefined`."
+  },
+  {
+    "id": "js-33",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "Where do methods declared in a `class` body live?",
+    "options": [
+      "On the class's `prototype`, shared by every instance",
+      "Copied onto each instance when the constructor runs",
+      "In a hidden private table that only `this` can reach",
+      "On the class itself, as static methods called via the class"
+    ],
+    "correctIndex": 0,
+    "explanation": "`class` is mostly syntax over prototypes: methods go on `ClassName.prototype` and every instance shares them. Class fields (including arrow function fields) are different: they are created on each instance."
+  },
+  {
+    "id": "js-34",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "Inside a class, `const fn = user.getName; fn()` throws \"Cannot read properties of undefined\". Why?",
+    "options": [
+      "Class methods can only run while the constructor is executing",
+      "`getName` was garbage-collected when it was copied into `fn`",
+      "Calling it without `user.` means `this` is `undefined` inside it",
+      "`fn` is a copy that points to a different `user` object"
+    ],
+    "correctIndex": 2,
+    "explanation": "`this` is decided by how a function is called, not where it was defined. Called on its own (and class code is always strict), `this` is `undefined`. Fix it with `user.getName.bind(user)`, an arrow function wrapper, or an arrow class field."
+  },
+  {
+    "id": "js-35",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What is the difference between `call`, `apply` and `bind`?",
+    "options": [
+      "`call` is synchronous, `apply` is async, and `bind` is for event handlers",
+      "`call` and `apply` work on any object; `bind` only works on classes",
+      "`bind` runs at once; `call` and `apply` return functions for later",
+      "`call` and `apply` run now (arguments listed vs array); `bind` returns a new function"
+    ],
+    "correctIndex": 3,
+    "explanation": "All three set `this`. `fn.call(obj, a, b)` and `fn.apply(obj, [a, b])` call the function immediately; `fn.bind(obj, a)` returns a new function with `this` (and optionally some arguments) fixed for later."
+  },
+  {
+    "id": "js-36",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "Which of these is `true`?",
+    "options": [
+      "`null === undefined`",
+      "`null == undefined`",
+      "`NaN === NaN`",
+      "`[] === []`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Loose equality treats `null` and `undefined` as equal to each other and nothing else, which makes `x == null` a common shorthand for both. `NaN` is never equal to itself (use `Number.isNaN`), and two arrays are different objects."
+  },
+  {
+    "id": "js-37",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "`settings.volume` is `0`. What do `settings.volume || 50` and `settings.volume ?? 50` give?",
+    "options": [
+      "0 and 0",
+      "50 and 50",
+      "0 and 50",
+      "50 and 0"
+    ],
+    "correctIndex": 3,
+    "explanation": "`||` falls back on any falsy value, including `0` and `''`. `??` only falls back on `null` or `undefined`, so a real `0` is kept. Use `??` for defaults where 0, false or an empty string are valid."
+  },
+  {
+    "id": "js-38",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "`const copy = { ...user }` then `copy.address.city = 'Lima'`. What happens to `user.address.city`?",
+    "options": [
+      "It also becomes 'Lima', because spread copies only the top level",
+      "It is unchanged, because spread makes a full deep copy",
+      "It throws, because spread copies are frozen by default",
+      "It becomes `undefined`, because nested objects are skipped"
+    ],
+    "correctIndex": 0,
+    "explanation": "Object spread (like `Object.assign`) is a shallow copy: nested objects are shared by reference. Copy each level you change, or use `structuredClone` for a true deep copy."
+  },
+  {
+    "id": "js-39",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What happens when you call a generator function, `const it = numbers()`?",
+    "options": [
+      "It runs the whole body and returns an array of every yielded value",
+      "It runs until the first `yield` and returns that value",
+      "It returns an iterator without running the body; `it.next()` runs it",
+      "It starts the body in the background, like an `async` function"
+    ],
+    "correctIndex": 2,
+    "explanation": "Calling a generator only creates an iterator. Each `it.next()` runs the body up to the next `yield` and returns `{ value, done }`. That laziness is what makes generators good for infinite or on-demand sequences."
+  },
+  {
+    "id": "js-40",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What is a key difference between ES modules (`import`) and CommonJS (`require`)?",
+    "options": [
+      "`require` can only load JSON files; `import` loads JavaScript files",
+      "ES module imports are static, so tools can analyze and tree-shake them",
+      "CommonJS modules are always loaded asynchronously by the browser",
+      "ES modules copy exported values, so later changes are never seen"
+    ],
+    "correctIndex": 1,
+    "explanation": "`import` declarations are fixed at the top level and known before the code runs, which allows tree-shaking and early errors. `require` is an ordinary function call that can run anywhere. ES imports are also live bindings, not copies."
+  },
+  {
+    "id": "js-41",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "How do you cancel an in-flight `fetch` when a user leaves a page?",
+    "options": [
+      "Call `fetch.cancel()` with the URL of the request to stop",
+      "Wrap it in `setTimeout` and clear the timeout when leaving",
+      "Throw an error inside the `.then` callback to stop the download",
+      "Pass an `AbortController`'s `signal` to it and call `abort()`"
+    ],
+    "correctIndex": 3,
+    "explanation": "`fetch(url, { signal: controller.signal })` lets you call `controller.abort()`, which rejects the promise with an `AbortError`. In React, abort in the effect's cleanup so stale responses don't update the screen."
+  },
+  {
+    "id": "js-42",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "A click handler runs a loop that takes 2 seconds. A `setTimeout(fn, 0)` was scheduled just before it. When does `fn` run?",
+    "options": [
+      "Right away, because timers interrupt the running code",
+      "After about 0 ms, in parallel on a separate thread",
+      "After the loop finishes and the call stack is empty",
+      "Never, because a blocked timer is dropped by the browser"
+    ],
+    "correctIndex": 2,
+    "explanation": "JavaScript runs one task at a time on the main thread. Timers only queue a task; it runs when the current code (and any microtasks) finish. Long synchronous work delays timers, rendering and input, which is why heavy work goes to a Web Worker."
+  },
+  {
+    "id": "js-43",
+    "kind": "multiple-choice",
+    "category": "JavaScript",
+    "prompt": "What is the output order?\n\nnew Promise((resolve) => {\n  console.log('A')\n  resolve()\n}).then(() => console.log('B'))\nconsole.log('C')",
+    "options": [
+      "A, C, B",
+      "C, A, B",
+      "A, B, C",
+      "B, A, C"
+    ],
+    "correctIndex": 0,
+    "explanation": "The function passed to `new Promise` runs synchronously, so A logs first. `.then` callbacks always run later as microtasks, even for an already-resolved promise, so C comes before B."
+  },
+  {
     "id": "ts-22",
     "kind": "multiple-choice",
     "category": "TypeScript",
@@ -1972,6 +2252,286 @@
     ],
     "correctIndex": 0,
     "explanation": "An annotation makes TypeScript verify the assignment. `as` is an assertion: you tell the compiler to trust you, which can hide mistakes, and neither form validates anything at runtime. Prefer annotations, `satisfies` or real validation of external data."
+  },
+  {
+    "id": "ts-25",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "Two files each declare `interface Window { appVersion: string }` and `interface Window { analytics: Tracker }`. What happens?",
+    "options": [
+      "A compile error: an interface can only be declared once",
+      "The second declaration replaces the first one entirely",
+      "They merge into one `Window` with both properties",
+      "Only the declaration in the first file loaded is used"
+    ],
+    "correctIndex": 2,
+    "explanation": "Interfaces support declaration merging: declarations with the same name combine. That's how libraries and your own code extend global types like `Window`. A `type` alias with the same name twice is an error instead."
+  },
+  {
+    "id": "ts-26",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "`interface A { id: number }`. What does `interface B extends A { id: string }` do?",
+    "options": [
+      "It overrides `id`, so `B` has `id: string`",
+      "It is a compile error, because `string` doesn't fit `number`",
+      "It makes `id` have type `number | string` in `B`",
+      "It makes `id` have type `never` in `B`, without an error"
+    ],
+    "correctIndex": 1,
+    "explanation": "`extends` checks that the new interface is compatible with the base, so an incompatible property is reported right away. The intersection `A & { id: string }` doesn't error; it silently gives `id` the type `never`, which is why `extends` is often safer."
+  },
+  {
+    "id": "ts-27",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What is the difference between `{ name?: string }` and `{ name: string | undefined }`?",
+    "options": [
+      "With `?:` the key may be left out; the other requires the key (even if undefined)",
+      "None; TypeScript treats both forms as exactly the same type",
+      "With `?:` the value can't be `undefined`, only missing",
+      "The second form allows the key to be left out; `?:` requires it"
+    ],
+    "correctIndex": 0,
+    "explanation": "An optional property can be omitted entirely. `string | undefined` without `?` means the key must be written, even if its value is `undefined`. This matters for things like required props that may legitimately be empty."
+  },
+  {
+    "id": "ts-28",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "Why does this interface fail to compile?\n\ninterface Scores {\n  [player: string]: number\n  title: string\n}",
+    "options": [
+      "Index signatures can only use `number` keys, not `string` keys",
+      "Interfaces can't mix index signatures and named properties",
+      "`title` must be marked optional when an index signature exists",
+      "Every string key must hold a number, and `title` holds a string"
+    ],
+    "correctIndex": 3,
+    "explanation": "A string index signature says every property's value is a `number`, and named properties must agree with it. Widen it to `number | string`, or keep the dynamic entries in their own property like `scores: Record<string, number>`."
+  },
+  {
+    "id": "ts-29",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does `class Admin implements User` do?",
+    "options": [
+      "Checks that `Admin` has `User`'s members; it adds no code or properties",
+      "Copies `User`'s properties and default values into `Admin`",
+      "Makes `Admin` a subclass, so `super()` calls `User`'s constructor",
+      "Adds a runtime check that each `Admin` instance matches `User`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`implements` is purely a compile-time check of the class's shape. You still have to declare every member yourself, and nothing about the interface exists at runtime. To inherit code, use `extends` with a class."
+  },
+  {
+    "id": "ts-30",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "`interface Point { x: number; y: number }` and `interface Vector { x: number; y: number }`. Can you pass a `Vector` where a `Point` is expected?",
+    "options": [
+      "No, because the two interfaces have different names",
+      "Yes, because TypeScript compares types by their shape",
+      "Only after casting it with `as Point` first",
+      "Only if `Vector` is declared with `extends Point`"
+    ],
+    "correctIndex": 1,
+    "explanation": "TypeScript is structurally typed: any value with the required members fits, whatever its declared name. This is different from nominal languages like Java or C#. Brands (`{ __brand: 'UserId' }`) can simulate nominal types when needed."
+  },
+  {
+    "id": "ts-31",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does `K extends keyof T` give you in `function get<T, K extends keyof T>(obj: T, key: K): T[K]`?",
+    "options": [
+      "It makes `key` optional when `obj` has only one property",
+      "It converts `key` to a string at runtime before the lookup",
+      "`key` must be one of `obj`'s keys, and the return type matches that key",
+      "It allows any string as `key` and returns `unknown` for missing ones"
+    ],
+    "correctIndex": 2,
+    "explanation": "The constraint limits `K` to the object's real keys, so typos fail to compile, and `T[K]` (an indexed access type) makes `get(user, 'age')` return `number` while `get(user, 'name')` returns `string`."
+  },
+  {
+    "id": "ts-32",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "`function first<T>(items: T[]): T | undefined`. What is `T` for `first([1, 'a'])`?",
+    "options": [
+      "`number`, taken from the first element only",
+      "`unknown`, because the elements have different types",
+      "`any`, because generics can't mix types",
+      "`string | number`, inferred from the array"
+    ],
+    "correctIndex": 3,
+    "explanation": "TypeScript infers `T` from the argument, and an array literal with mixed elements becomes `(string | number)[]`. You can always pass `T` explicitly, as in `first<number>(...)`, to make a mismatch an error instead."
+  },
+  {
+    "id": "ts-33",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What is the `never` type used for?",
+    "options": [
+      "Values that can never happen, like a function that always throws",
+      "Variables that haven't been assigned a value yet",
+      "A shorter way to write `null | undefined`",
+      "Functions that return nothing, the same as `void`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`never` has no values. It's the return type of functions that never return normally, the result of impossible intersections like `string & number`, and what's left after every union case is narrowed away, which powers exhaustive checks."
+  },
+  {
+    "id": "ts-34",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "`let pet: Cat | Dog`. Without narrowing, which members can you use on `pet`?",
+    "options": [
+      "Members of either type, since it might be both at once",
+      "Only the members of `Cat`, the first type in the union",
+      "Only members that exist on both `Cat` and `Dog`",
+      "No members at all until you cast it with `as`"
+    ],
+    "correctIndex": 2,
+    "explanation": "A union value could be any of its members, so TypeScript only allows what they all share. Narrow it (with `in`, `instanceof`, a discriminant property or a type predicate) to reach type-specific members. An intersection `Cat & Dog` is the opposite: it has all members of both."
+  },
+  {
+    "id": "ts-35",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "How does `enum Role { Admin, User }` differ from `type Role = 'admin' | 'user'`?",
+    "options": [
+      "The union creates a runtime object; the enum disappears when compiled",
+      "The enum creates a runtime object; the union disappears when compiled",
+      "Both compile to the same JavaScript object with two keys",
+      "The enum can't be used as a type, only as a value"
+    ],
+    "correctIndex": 1,
+    "explanation": "A regular enum compiles to a real JavaScript object (numeric enums even get a reverse mapping). A union of string literals is erased completely, works well with JSON data, and is why many teams prefer it. `const enum` is inlined but has its own build caveats."
+  },
+  {
+    "id": "ts-36",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "A function has two overload signatures and one implementation signature. Which can callers use?",
+    "options": [
+      "All three, including the implementation signature",
+      "Only the implementation signature; the overloads are comments",
+      "Only the first overload, unless the second one is exported",
+      "Only the overload signatures; the implementation one is hidden"
+    ],
+    "correctIndex": 3,
+    "explanation": "Callers see only the overload signatures. The implementation signature must be compatible with all of them but isn't callable directly. Often a union type or a generic is simpler than overloads."
+  },
+  {
+    "id": "ts-37",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "`function area(s: Circle | Square)`. Which check narrows `s` to `Circle` when only `Circle` has a `radius` property?",
+    "options": [
+      "`if ('radius' in s)`",
+      "`if (s instanceof Circle)` when `Circle` is an interface",
+      "`if (typeof s === 'Circle')`",
+      "`if (s as Circle)`"
+    ],
+    "correctIndex": 0,
+    "explanation": "The `in` operator narrows a union to members that have that property. `instanceof` needs a class (interfaces don't exist at runtime), `typeof` only returns built-in names like 'object', and `as` is an assertion, not a check."
+  },
+  {
+    "id": "ts-38",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "`async function loadUser(id: string) { return db.find(id) }` where `db.find` returns `User`. What is `ReturnType<typeof loadUser>`?",
+    "options": [
+      "`User`",
+      "`Promise<User>`",
+      "`User | undefined`",
+      "`Promise<void>`"
+    ],
+    "correctIndex": 1,
+    "explanation": "An async function always returns a promise, so its return type is `Promise<User>`. Wrap it in `Awaited<...>` to get `User`. `typeof` turns the function value into a type, which `ReturnType` needs."
+  },
+  {
+    "id": "ts-39",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "What does this type produce?\n\ntype Handler = `on${Capitalize<'click' | 'focus'>}`",
+    "options": [
+      "`string`, because template types can't use unions",
+      "A runtime function that builds event handler names",
+      "`'onClick' | 'onFocus'`",
+      "`'on' | 'Click' | 'Focus'`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Template literal types build string literal types, and a union inside is expanded into every combination. Combined with `Capitalize` and mapped types, this types patterns like event handler props or route names."
+  },
+  {
+    "id": "ts-40",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "Why can't you write `if (value instanceof User)` when `User` is an interface?",
+    "options": [
+      "Interfaces only exist at compile time; nothing is left at runtime",
+      "`instanceof` only works on primitive values like strings",
+      "You can, but only when strict mode is turned on",
+      "Interfaces need to be imported with `import type` first"
+    ],
+    "correctIndex": 0,
+    "explanation": "TypeScript erases types when compiling, so an interface has no runtime value to compare against. Check the data's shape yourself in a type predicate (`value is User`), use a discriminant property, or validate with a schema library like Zod."
+  },
+  {
+    "id": "ts-41",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "`const settings: Readonly<Settings>`. Can you run `settings.theme.colors.primary = 'blue'`?",
+    "options": [
+      "No, because `Readonly` freezes the object at runtime",
+      "No, because `Readonly` applies to every nested level",
+      "Only if `colors` is declared with the `readonly` keyword",
+      "Yes, because `Readonly` only covers top-level properties"
+    ],
+    "correctIndex": 3,
+    "explanation": "`Readonly<T>` (like `Partial` and `Required`) is shallow: only the first level of properties becomes read-only, and only at compile time. Deep immutability needs a recursive type, or `as const` on the object literal."
+  },
+  {
+    "id": "ts-42",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "Does `const log: () => void = () => 42` compile?",
+    "options": [
+      "No, because a `void` function type must not return a value",
+      "Yes; for a function type, `void` means the return value is ignored",
+      "Only if the arrow function is changed to `async`",
+      "Yes, but `log()` now has the type `number` when called"
+    ],
+    "correctIndex": 1,
+    "explanation": "A function type returning `void` accepts functions that return something; callers just can't use the result. That is what lets you pass `arr.push` to `forEach`. A function declaration written with an explicit `: void` return type, though, can't return a value."
+  },
+  {
+    "id": "ts-43",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "When would you choose an abstract class over an interface?",
+    "options": [
+      "When you need the type to disappear completely at runtime",
+      "When a class must follow several contracts at the same time",
+      "When subclasses should share real code, not just a shape",
+      "When you want to describe the shape of a plain JSON object"
+    ],
+    "correctIndex": 2,
+    "explanation": "An abstract class exists at runtime and can hold shared methods and state, with `abstract` members left for subclasses. An interface only describes shape, a class can implement many of them, and they cost nothing at runtime."
+  },
+  {
+    "id": "ts-44",
+    "kind": "multiple-choice",
+    "category": "TypeScript",
+    "prompt": "How does `private token` differ from `#token` in a TypeScript class?",
+    "options": [
+      "`private` is a compile-time check; `#token` stays private at runtime too",
+      "They are the same; TypeScript compiles `private` to `#token`",
+      "`#token` is only checked by TypeScript; `private` is enforced at runtime",
+      "`private` fields can't be read by methods of the same class"
+    ],
+    "correctIndex": 0,
+    "explanation": "TypeScript's `private` is erased, so JavaScript (or `obj['token']`) can still read the field. `#token` is a JavaScript private field, enforced by the engine. Pick `#` when the privacy has to hold at runtime."
   },
   {
     "id": "css-22",
