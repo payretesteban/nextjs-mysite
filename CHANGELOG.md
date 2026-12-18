@@ -17,6 +17,10 @@ The version shown in the site footer comes from `package.json`.
 
 Versions before 1.0.0 were added retroactively on Sept 24, 2026 by tagging past commits.
 
+## 1.17.1 — 2026-12-18
+
+- Tech interview gym: the rank, its progress bar and the numbers on the rank card (answered, accuracy, right, wrong and progress by topic) now count the current run of 100 questions instead of the whole question bank. A new run starts the climb again from 🐌 Brainless Slug. Only the first answer to each question counts in a run; fixing a miss from "Browse all questions" still counts toward the rank.
+
 ## 1.17.0 — 2026-12-18
 
 - Tech interview gym: 40 new questions on core JavaScript and TypeScript (190 in all). JavaScript: promises (`allSettled`, `race` vs `any`, chaining and `.catch`), `async`/`await` and event loop order, closures and currying, hoisting, prototypes and classes, `this`, `call`/`apply`/`bind`, `==` vs `===`, `??` vs `||`, shallow copies, generators, ES modules and `AbortController`. TypeScript: interfaces (merging, `extends`, optional properties, index signatures, `implements`), structural typing, generics and `keyof` constraints, `never`, unions, enums vs literal unions, overloads, narrowing with `in`, `ReturnType`, template literal types, type erasure, `Readonly`, `void`, abstract classes and `private` vs `#private`.

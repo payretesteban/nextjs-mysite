@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import questions from '../../../../public/interview/questions.json'
-import { getSummary, listQuestions } from '../api'
+import { listQuestions } from '../api'
 import { CATEGORIES } from '../types'
 import { resetEnvironment, stubQuestionsFetch } from '../testUtils'
 
@@ -52,10 +52,8 @@ describe('public/interview/questions.json', () => {
 
   it('has at least 150 questions, with at least 15 in every category', async () => {
     expect(questions.length).toBeGreaterThanOrEqual(150)
-    const summary = await getSummary()
     for (const category of CATEGORIES) {
-      const row = summary.byCategory.find((c) => c.category === category)
-      expect(row?.total, category).toBeGreaterThanOrEqual(15)
+      expect(questions.filter((q) => q.category === category).length, category).toBeGreaterThanOrEqual(15)
     }
   })
 })

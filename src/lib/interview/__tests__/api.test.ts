@@ -8,6 +8,7 @@ import {
   setShuffleSeed,
   submitAnswer,
 } from '../api'
+import { readRun } from '../runStore'
 import { makeRecord, resetEnvironment, stubQuestionsFetch } from '../testUtils'
 
 const records = [
@@ -146,7 +147,7 @@ describe('resetProgress', () => {
 })
 
 describe('getSummary', () => {
-  it('counts distinct answered questions and right vs wrong attempts', async () => {
+  it('counts the run: distinct answered questions and whether each first answer was right', async () => {
     await submitAnswer('q1', 'Option B')
     await submitAnswer('q1', 'Option A')
     await submitAnswer('q6', 'Option B')
@@ -154,16 +155,18 @@ describe('getSummary', () => {
     expect(summary).toMatchObject({
       totalQuestions: 8,
       answeredQuestions: 2,
+      // Only the first answer to a question counts in a run
       correctAttempts: 2,
-      wrongAttempts: 1,
+      wrongAttempts: 0,
       // q1's latest answer was wrong, so only q6 counts toward the rank
       masteredQuestions: 1,
+      everAnswered: 2,
     })
     expect(summary.byCategory.find((c) => c.category === 'React')).toMatchObject({
       total: 5,
       answered: 1,
       correct: 1,
-      wrong: 1,
+      wrong: 0,
       mastered: 0,
     })
   })
@@ -172,5 +175,17 @@ describe('getSummary', () => {
     await submitAnswer('q1', 'Option A')
     await submitAnswer('q1', 'Option B')
     expect((await getSummary()).masteredQuestions).toBe(1)
+  })
+
+  it('only counts the questions of the current run, out of the run size', async () => {
+    stubQuestionsFetch(Array.from({ length: 130 }, (_, i) => makeRecord(i + 1)))
+    clearQuestionsCache()
+    const before = await getSummary()
+    expect(before.totalQuestions).toBe(100)
+    expect(before.byCategory.reduce((sum, c) => sum + c.total, 0)).toBe(100)
+    // A question outside the run (answered from the list) doesn't move the run's numbers
+    const outside = Array.from({ length: 130 }, (_, i) => `q${i + 1}`).find((id) => !readRun()!.ids.includes(id))!
+    await submitAnswer(outside, 'Option B')
+    expect(await getSummary()).toMatchObject({ answeredQuestions: 0, masteredQuestions: 0, everAnswered: 1 })
   })
 })

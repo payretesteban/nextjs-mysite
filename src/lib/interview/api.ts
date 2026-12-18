@@ -231,10 +231,13 @@ export async function resetProgress(): Promise<void> {
   if (shuffleSeed !== null) shuffleSeed = randomSeed()
 }
 
-/** Overall and per-category numbers for this user. */
+/** The rank card's numbers, overall and per topic, for the current run. */
 export async function getSummary(): Promise<UserSummary> {
-  const records = await loadRecords()
+  const all = await loadRecords()
   const progress = readProgress()
+  const run = currentRun(all)
+  const inRun = new Set(run.ids)
+  const records = all.filter((r) => inRun.has(r.id))
 
   const byCategory: CategorySummary[] = CATEGORIES.map((category) => ({
     category,
@@ -249,13 +252,12 @@ export async function getSummary(): Promise<UserSummary> {
     const row = byCategory.find((c) => c.category === record.category)
     if (!row) continue
     row.total += 1
-    const saved = progress[record.id]
-    if (saved && saved.attempts > 0) {
-      row.answered += 1
-      row.correct += saved.correct
-      row.wrong += saved.attempts - saved.correct
-      if (saved.lastCorrect) row.mastered += 1
-    }
+    if (!(record.id in run.answered)) continue
+    row.answered += 1
+    if (run.answered[record.id]) row.correct += 1
+    else row.wrong += 1
+    // Latest answer, so fixing a miss from "Browse all questions" still counts
+    if (progress[record.id]?.lastCorrect) row.mastered += 1
   }
 
   return {
@@ -264,6 +266,7 @@ export async function getSummary(): Promise<UserSummary> {
     correctAttempts: byCategory.reduce((sum, c) => sum + c.correct, 0),
     wrongAttempts: byCategory.reduce((sum, c) => sum + c.wrong, 0),
     masteredQuestions: byCategory.reduce((sum, c) => sum + c.mastered, 0),
+    everAnswered: all.filter((r) => (progress[r.id]?.attempts ?? 0) > 0).length,
     byCategory: byCategory.filter((c) => c.total > 0),
   }
 }

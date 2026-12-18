@@ -101,14 +101,19 @@ export interface CategorySummary {
   mastered: number
 }
 
+/** The numbers on the rank card, all for the current run (up to 100 questions). */
 export interface UserSummary {
+  /** Questions in the current run. */
   totalQuestions: number
-  /** Distinct questions answered at least once. */
+  /** Run questions answered in this run. */
   answeredQuestions: number
+  /** First answers in this run that were right / wrong. */
   correctAttempts: number
   wrongAttempts: number
-  /** Distinct questions whose latest answer was right: this sets the rank. */
+  /** Run questions answered in this run whose latest answer was right: this sets the rank. */
   masteredQuestions: number
+  /** Questions answered at least once ever, in any run (enables the reset). */
+  everAnswered: number
   byCategory: CategorySummary[]
 }
 

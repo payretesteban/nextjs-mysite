@@ -83,7 +83,7 @@ export default function RankCard({ summary, onReset, variant = "card", children 
           "Top of the ladder. Nothing left to prove (until we add more questions)."
         )}
       </p>
-      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Your rank counts questions whose latest answer was right.</p>
+      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Your rank counts the questions in this run whose latest answer was right.</p>
 
       <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
         {[
@@ -131,7 +131,7 @@ export default function RankCard({ summary, onReset, variant = "card", children 
         ) : (
           <button
             type="button"
-            disabled={summary.answeredQuestions === 0}
+            disabled={summary.everAnswered === 0}
             onClick={() => setConfirming(true)}
             className="text-slate-600 underline underline-offset-4 hover:text-slate-900 disabled:cursor-default disabled:no-underline disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-slate-400 dark:hover:text-white"
           >
